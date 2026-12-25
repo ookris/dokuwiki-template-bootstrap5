@@ -6,6 +6,21 @@ It is based on the [bootstrap3 template](https://www.dokuwiki.org/template:boots
 configuration options keep their names and meaning, and the layout follows the same ideas. The code has been rewritten
 for Bootstrap 5 and current DokuWiki releases. This is an independent project, not an official new version of bootstrap3.
 
+## Screenshots
+
+![Home page, light theme](https://raw.githubusercontent.com/ookris/dokuwiki-template-bootstrap5/main/.github/screenshots/01-home-light.png)
+
+![Home page, dark theme](https://raw.githubusercontent.com/ookris/dokuwiki-template-bootstrap5/main/.github/screenshots/02-home-dark.png)
+
+![Standard DokuWiki syntax: lists, table, quote, code, footnote](https://raw.githubusercontent.com/ookris/dokuwiki-template-bootstrap5/main/.github/screenshots/03-default-elements.png)
+
+![Phone view: light theme, menu, dark theme](https://raw.githubusercontent.com/ookris/dokuwiki-template-bootstrap5/main/.github/screenshots/05-phone.png)
+
+More screenshots (editor, media manager, dark theme):
+[.github/screenshots](https://github.com/ookris/dokuwiki-template-bootstrap5/tree/main/.github/screenshots).
+The panels, callouts and labels on the home page come from the
+[bs5wrapper plugin](https://github.com/ookris/dokuwiki-plugin-bs5wrapper).
+
 ## Features
 
 - light, dark and automatic theme (follows the system), with a switcher in the top bar,
