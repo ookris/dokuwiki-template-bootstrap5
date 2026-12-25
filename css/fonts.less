@@ -1,0 +1,127 @@
+/*
+ * bootstrap5 template: locally hosted fonts (no Google Fonts, no CDN)
+ *
+ * Text: Geist, code: Geist Mono, headings: Plus Jakarta Sans. Variable fonts from the @fontsource-variable packages.
+ * License: SIL Open Font License 1.1 (OFL.txt in the font folder). Versions and sources: assets/README.md.
+ *
+ * Three files per typeface:
+ * - latin: Latin letters, digits, punctuation,
+ * - pl: only the 18 Polish letters missing from latin, about 4 KB, cut out of latin-ext,
+ * - latin-ext without the Polish letters: downloaded only when a page has other characters (e.g. Czech or Hungarian).
+ * The unicode-range values complement each other (except the combining characters U+0304, U+0308, U+0329, as in fontsource).
+ *
+ * unicode-range is a literal LESS string (~"…"): otherwise the LESS compiler in lib/exe/css.php
+ * turns "U+0100" into "U0100" and the browser drops the rule.
+ * url() is relative to the template folder, not to css/ (this is how lib/exe/css.php resolves it).
+ * Template::printHead() preloads the latin files of Geist and Plus Jakarta Sans: the URLs must match.
+ *
+ * The browser slants code italics (comments in code blocks) itself.
+ */
+
+@font-face {
+    font-family: 'Geist Variable';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url(assets/fonts/geist/geist-latin-wght-normal.woff2) format('woff2');
+    unicode-range: ~"U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD";
+}
+
+@font-face {
+    font-family: 'Geist Variable';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url(assets/fonts/geist/geist-pl-wght-normal.woff2) format('woff2');
+    unicode-range: ~"U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C";
+}
+
+@font-face {
+    font-family: 'Geist Variable';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url(assets/fonts/geist/geist-latin-ext-wght-normal.woff2) format('woff2');
+    unicode-range: ~"U+0100-0103,U+0108-0117,U+011A-0140,U+0145-0159,U+015C-0178,U+017D-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF";
+}
+
+@font-face {
+    font-family: 'Geist Variable';
+    font-style: italic;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url(assets/fonts/geist/geist-latin-wght-italic.woff2) format('woff2');
+    unicode-range: ~"U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD";
+}
+
+@font-face {
+    font-family: 'Geist Variable';
+    font-style: italic;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url(assets/fonts/geist/geist-pl-wght-italic.woff2) format('woff2');
+    unicode-range: ~"U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C";
+}
+
+@font-face {
+    font-family: 'Geist Variable';
+    font-style: italic;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url(assets/fonts/geist/geist-latin-ext-wght-italic.woff2) format('woff2');
+    unicode-range: ~"U+0100-0103,U+0108-0117,U+011A-0140,U+0145-0159,U+015C-0178,U+017D-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF";
+}
+
+@font-face {
+    font-family: 'Plus Jakarta Sans Variable';
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+    src: url(assets/fonts/plus-jakarta-sans/plus-jakarta-sans-latin-wght-normal.woff2) format('woff2');
+    unicode-range: ~"U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD";
+}
+
+@font-face {
+    font-family: 'Plus Jakarta Sans Variable';
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+    src: url(assets/fonts/plus-jakarta-sans/plus-jakarta-sans-pl-wght-normal.woff2) format('woff2');
+    unicode-range: ~"U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C";
+}
+
+@font-face {
+    font-family: 'Plus Jakarta Sans Variable';
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+    src: url(assets/fonts/plus-jakarta-sans/plus-jakarta-sans-latin-ext-wght-normal.woff2) format('woff2');
+    unicode-range: ~"U+0100-0103,U+0108-0117,U+011A-0140,U+0145-0159,U+015C-0178,U+017D-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF";
+}
+
+@font-face {
+    font-family: 'Geist Mono Variable';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url(assets/fonts/geist-mono/geist-mono-latin-wght-normal.woff2) format('woff2');
+    unicode-range: ~"U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD";
+}
+
+@font-face {
+    font-family: 'Geist Mono Variable';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url(assets/fonts/geist-mono/geist-mono-pl-wght-normal.woff2) format('woff2');
+    unicode-range: ~"U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C";
+}
+
+@font-face {
+    font-family: 'Geist Mono Variable';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url(assets/fonts/geist-mono/geist-mono-latin-ext-wght-normal.woff2) format('woff2');
+    unicode-range: ~"U+0100-0103,U+0108-0117,U+011A-0140,U+0145-0159,U+015C-0178,U+017D-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF";
+}

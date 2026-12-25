@@ -1,0 +1,7 @@
+base     bootstrap5
+author   WinISO.pl
+email    poczta@winiso.pl
+date     2026-12-25
+name     Bootstrap 5 Template
+desc     Responsive template based on Bootstrap 5.3 with a light and a dark theme, successor to the bootstrap3 template
+url      https://www.dokuwiki.org/template:bootstrap5

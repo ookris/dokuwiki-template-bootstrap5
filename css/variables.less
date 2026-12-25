@@ -1,0 +1,304 @@
+/*
+ * bootstrap5 template: variables of the light and dark themes
+ *
+ * The colors come from style.ini (@ini_wi_* and @ini_wi_dark_*), so the styling plugin can change them too.
+ * The template and the bs5wrapper plugin use the --wi-* variables rather than Bootstrap variables directly.
+ * The last part of the file connects --wi-* to the --bs-* variables, so that Bootstrap classes
+ * (e.g. .text-primary, links, borders) use the colors of the theme.
+ *
+ * Dark theme: the .wi-dark-palette() mixin holds one list of values used in two places:
+ * - [data-bs-theme="dark"]: the attribute on <html> is set by the script in <head> (Template::THEME_SCRIPT) from the
+ *   choice in the switcher (localStorage), the defaultTheme option or the system theme; it is also the Bootstrap 5.3 dark mode,
+ * - @media (prefers-color-scheme: dark) for <html> without the attribute: pages without JS with defaultTheme = auto.
+ * Print is always light: both rules apply only on screen (css/print.css also restores the light Bootstrap variables).
+ */
+
+:root {
+    /* brand */
+    --wi-primary: @ini_wi_primary;
+    --wi-primary-hover: @ini_wi_primary_hover;
+    --wi-primary-subtle: @ini_wi_primary_subtle;
+    --wi-link-underline: fade(@ini_wi_primary, 35%); /* underline of links in the content */
+    --wi-accent: @ini_wi_accent;
+    --wi-accent-subtle: @ini_wi_accent_subtle;
+    --wi-accent-text: @ini_wi_accent_text;
+    --wi-on-primary: @ini_wi_on_primary; /* text on a full --wi-primary background (and on the success button) */
+    --wi-on-accent: @ini_wi_on_accent;   /* text on a full --wi-accent background */
+
+    /* text */
+    --wi-text: @ini_wi_text;
+    --wi-heading: @ini_wi_heading;
+    --wi-text-muted: @ini_wi_text_muted;
+    --wi-text-neu: @ini_text_neu; /* table headers, quotes, footnotes */
+    --wi-text-soft: @ini_text_neu; /* small text on the page background: --wi-text-muted has 5.4:1 there, this one 7.0:1 */
+
+    /* backgrounds and borders */
+    --wi-bg: @ini_wi_bg;
+    --wi-surface: @ini_wi_surface;
+    --wi-surface-alt: @ini_wi_surface_alt;
+    --wi-surface-subtle: @ini_wi_surface_subtle; /* table headers and stripes */
+    --wi-border: @ini_wi_border;
+    --wi-border-strong: @ini_wi_border_strong;
+    --wi-border-soft: @ini_wi_border_soft; /* lines in tables */
+
+    /* footer */
+    --wi-footer-bg: @ini_wi_footer_bg;
+    --wi-footer-text: @ini_wi_footer_text;
+    --wi-footer-link: @ini_wi_footer_link;
+
+    /* code */
+    --wi-code-bg: @ini_wi_code_bg;
+    --wi-code-text: @ini_wi_code_text;
+    --wi-code-border: @ini_wi_code_border;
+    --wi-code-comment: @ini_wi_code_comment;
+    --wi-code-keyword: @ini_wi_code_keyword;
+    --wi-code-string: @ini_wi_code_string;
+    --wi-code-number: @ini_wi_code_number;
+    --wi-code-variable: @ini_wi_code_variable;
+    --wi-code-method: @ini_wi_code_method;
+
+    /* states */
+    --wi-success: @ini_wi_success;
+    --wi-danger: @ini_wi_danger;
+
+    /* messages (alerts, callouts, msg()) */
+    --wi-info-bg: @ini_wi_info_bg;
+    --wi-info-border: @ini_wi_info_border;
+    --wi-info-text: @ini_wi_info_text;
+    --wi-success-bg: @ini_wi_success_bg;
+    --wi-success-border: @ini_wi_success_border;
+    --wi-success-text: @ini_wi_success_text;
+    --wi-warning-bg: @ini_wi_warning_bg;
+    --wi-warning-border: @ini_wi_warning_border;
+    --wi-warning-text: @ini_wi_warning_text;
+    --wi-danger-bg: @ini_wi_danger_bg;
+    --wi-danger-border: @ini_wi_danger_border;
+    --wi-danger-text: @ini_wi_danger_text;
+
+    /* RGB components for the --bs-*-rgb variables (opacity in Bootstrap classes) */
+    --wi-text-rgb: red(@ini_wi_text), green(@ini_wi_text), blue(@ini_wi_text);
+    --wi-heading-rgb: red(@ini_wi_heading), green(@ini_wi_heading), blue(@ini_wi_heading);
+    --wi-text-muted-rgb: red(@ini_wi_text_muted), green(@ini_wi_text_muted), blue(@ini_wi_text_muted);
+    --wi-bg-rgb: red(@ini_wi_bg), green(@ini_wi_bg), blue(@ini_wi_bg);
+    --wi-primary-rgb: red(@ini_wi_primary), green(@ini_wi_primary), blue(@ini_wi_primary);
+    --wi-primary-hover-rgb: red(@ini_wi_primary_hover), green(@ini_wi_primary_hover), blue(@ini_wi_primary_hover);
+    --wi-success-rgb: red(@ini_wi_success), green(@ini_wi_success), blue(@ini_wi_success);
+    --wi-danger-rgb: red(@ini_wi_danger), green(@ini_wi_danger), blue(@ini_wi_danger);
+    --wi-accent-rgb: red(@ini_wi_accent), green(@ini_wi_accent), blue(@ini_wi_accent);
+
+    /*
+     * shadow of cards and menus; in stylesheets as ~"rgba(var(--wi-shadow-rgb), .12)": without ~"" the LESS compiler
+     * turns rgba() with a CSS variable into #000
+     */
+    --wi-shadow-rgb: 15, 27, 45;
+
+    /* buttons with core image icons (editor toolbar): dark PNG icons need a light background */
+    --wi-tool-bg: @ini_wi_surface;
+    --wi-tool-color: @ini_wi_heading;
+    --wi-tool-hover-bg: @ini_wi_primary_subtle;
+
+    /* form fields, scrollbars and other browser elements */
+    color-scheme: light;
+
+    /* fonts (css/fonts.less) */
+    --wi-font-heading: "Plus Jakarta Sans Variable", "Geist Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --wi-font-body: "Geist Variable", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --wi-font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --wi-font-size: 0.9375rem; /* 15 px */
+    --wi-line-height: 1.6;
+
+    /* radii */
+    --wi-radius-xs: 6px;  /* labels */
+    --wi-radius-sm: 8px;  /* menu items */
+    --wi-radius: 10px;    /* buttons, form fields, code blocks */
+    --wi-radius-md: 12px; /* messages, panels in the content */
+    --wi-radius-lg: 14px; /* sidebar cards */
+    --wi-radius-xl: 16px; /* content card */
+    --wi-radius-pill: 999px;
+
+    /*
+     * layout width: 1240 px, from 1400 px 1320 px (like .container-xxl in Bootstrap), so that the top bar of a logged-in
+     * user with the tagline and the theme switcher fits into one row
+     */
+    --wi-container-max: 1240px;
+    --wi-container-max-xxl: 1320px;
+
+    /*
+     * height of the top bar elements: menu links, search and icon buttons, all of equal height;
+     * 44 px on touch screens (below)
+     */
+    --wi-header-control-h: 2.375rem; /* 38 px */
+}
+
+/*
+ * Touch screen: menu, search and buttons of the bar 44 px (comfortable touch target), still of equal height.
+ * Here and not in css/layout.css: lib/exe/css.php outputs "all" stylesheets (this file) after "screen" stylesheets.
+ */
+@media (pointer: coarse) {
+    :root {
+        --wi-header-control-h: 44px;
+    }
+}
+
+/*
+ * Dark theme: the same variables as in :root (except fonts, radii and widths, which do not change)
+ * and the Bootstrap variables that the light theme does not set (secondary backgrounds, close icon).
+ */
+.wi-dark-palette() {
+    /* brand */
+    --wi-primary: @ini_wi_dark_primary;
+    --wi-primary-hover: @ini_wi_dark_primary_hover;
+    --wi-primary-subtle: @ini_wi_dark_primary_subtle;
+    --wi-link-underline: fade(@ini_wi_dark_primary, 40%);
+    --wi-accent: @ini_wi_dark_accent;
+    --wi-accent-subtle: @ini_wi_dark_accent_subtle;
+    --wi-accent-text: @ini_wi_dark_accent_text;
+    --wi-on-primary: @ini_wi_dark_on_primary;
+    --wi-on-accent: @ini_wi_dark_on_accent;
+
+    /* text */
+    --wi-text: @ini_wi_dark_text;
+    --wi-heading: @ini_wi_dark_heading;
+    --wi-text-muted: @ini_wi_dark_text_muted;
+    --wi-text-neu: @ini_wi_dark_text_neu;
+    --wi-text-soft: @ini_wi_dark_text_neu;
+
+    /* backgrounds and borders */
+    --wi-bg: @ini_wi_dark_bg;
+    --wi-surface: @ini_wi_dark_surface;
+    --wi-surface-alt: @ini_wi_dark_surface_alt;
+    --wi-surface-subtle: @ini_wi_dark_surface_subtle;
+    --wi-border: @ini_wi_dark_border;
+    --wi-border-strong: @ini_wi_dark_border_strong;
+    --wi-border-soft: @ini_wi_dark_border_soft;
+
+    /* footer */
+    --wi-footer-bg: @ini_wi_dark_footer_bg;
+    --wi-footer-text: @ini_wi_dark_footer_text;
+    --wi-footer-link: @ini_wi_dark_footer_link;
+
+    /* code (syntax colors unchanged: code blocks are dark in both themes) */
+    --wi-code-bg: @ini_wi_dark_code_bg;
+    --wi-code-text: @ini_wi_dark_code_text;
+    --wi-code-border: @ini_wi_dark_code_border;
+
+    /* states */
+    --wi-success: @ini_wi_dark_success;
+    --wi-danger: @ini_wi_dark_danger;
+
+    /* messages */
+    --wi-info-bg: @ini_wi_dark_info_bg;
+    --wi-info-border: @ini_wi_dark_info_border;
+    --wi-info-text: @ini_wi_dark_info_text;
+    --wi-success-bg: @ini_wi_dark_success_bg;
+    --wi-success-border: @ini_wi_dark_success_border;
+    --wi-success-text: @ini_wi_dark_success_text;
+    --wi-warning-bg: @ini_wi_dark_warning_bg;
+    --wi-warning-border: @ini_wi_dark_warning_border;
+    --wi-warning-text: @ini_wi_dark_warning_text;
+    --wi-danger-bg: @ini_wi_dark_danger_bg;
+    --wi-danger-border: @ini_wi_dark_danger_border;
+    --wi-danger-text: @ini_wi_dark_danger_text;
+
+    /* RGB components */
+    --wi-text-rgb: red(@ini_wi_dark_text), green(@ini_wi_dark_text), blue(@ini_wi_dark_text);
+    --wi-heading-rgb: red(@ini_wi_dark_heading), green(@ini_wi_dark_heading), blue(@ini_wi_dark_heading);
+    --wi-text-muted-rgb: red(@ini_wi_dark_text_muted), green(@ini_wi_dark_text_muted), blue(@ini_wi_dark_text_muted);
+    --wi-bg-rgb: red(@ini_wi_dark_bg), green(@ini_wi_dark_bg), blue(@ini_wi_dark_bg);
+    --wi-primary-rgb: red(@ini_wi_dark_primary), green(@ini_wi_dark_primary), blue(@ini_wi_dark_primary);
+    --wi-primary-hover-rgb: red(@ini_wi_dark_primary_hover), green(@ini_wi_dark_primary_hover), blue(@ini_wi_dark_primary_hover);
+    --wi-success-rgb: red(@ini_wi_dark_success), green(@ini_wi_dark_success), blue(@ini_wi_dark_success);
+    --wi-danger-rgb: red(@ini_wi_dark_danger), green(@ini_wi_dark_danger), blue(@ini_wi_dark_danger);
+    --wi-accent-rgb: red(@ini_wi_dark_accent), green(@ini_wi_dark_accent), blue(@ini_wi_dark_accent);
+
+    /* shadow: black and stronger on a dark background */
+    --wi-shadow-rgb: 0, 0, 0;
+
+    /* editor toolbar: the PNG icons of the core are dark, so the buttons stay light */
+    --wi-tool-bg: @ini_wi_dark_text;
+    --wi-tool-color: @ini_wi_dark_on_primary;
+    --wi-tool-hover-bg: @ini_wi_dark_primary_hover;
+
+    color-scheme: dark;
+
+    /*
+     * Bootstrap variables outside the list below (the light theme uses the Bootstrap defaults);
+     * with the attribute Bootstrap sets them as well, but without JS (system theme) only this rule does
+     */
+    --bs-secondary-bg: @ini_wi_dark_surface_alt;
+    --bs-secondary-bg-rgb: red(@ini_wi_dark_surface_alt), green(@ini_wi_dark_surface_alt), blue(@ini_wi_dark_surface_alt);
+    --bs-tertiary-bg: @ini_wi_dark_surface_subtle;
+    --bs-tertiary-bg-rgb: red(@ini_wi_dark_surface_subtle), green(@ini_wi_dark_surface_subtle), blue(@ini_wi_dark_surface_subtle);
+    --bs-primary-border-subtle: @ini_wi_dark_info_border;
+    --bs-border-color-translucent: rgba(255, 255, 255, .12);
+    --bs-btn-close-filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+@media screen {
+    [data-bs-theme="dark"] {
+        .wi-dark-palette();
+    }
+}
+
+@media screen and (prefers-color-scheme: dark) {
+    :root:not([data-bs-theme]) {
+        .wi-dark-palette();
+    }
+}
+
+/*
+ * Bootstrap 5.3 variables taken from the theme (both themes: var() reads the current --wi-*).
+ * [data-bs-theme] has the same specificity as the Bootstrap rule [data-bs-theme=dark] and this file comes after
+ * bootstrap.min.css, so the values of the theme win over the default dark colors of Bootstrap.
+ */
+:root,
+[data-bs-theme] {
+    --bs-body-font-family: var(--wi-font-body);
+    --bs-body-font-size: var(--wi-font-size);
+    --bs-body-line-height: var(--wi-line-height);
+    --bs-body-color: var(--wi-text);
+    --bs-body-color-rgb: var(--wi-text-rgb);
+    --bs-body-bg: var(--wi-bg);
+    --bs-body-bg-rgb: var(--wi-bg-rgb);
+    --bs-emphasis-color: var(--wi-heading);
+    --bs-emphasis-color-rgb: var(--wi-heading-rgb);
+    --bs-secondary-color: var(--wi-text-muted);
+    --bs-secondary-color-rgb: var(--wi-text-muted-rgb);
+    --bs-heading-color: var(--wi-heading);
+    --bs-font-monospace: var(--wi-font-mono);
+
+    --bs-link-color: var(--wi-primary);
+    --bs-link-color-rgb: var(--wi-primary-rgb);
+    --bs-link-hover-color: var(--wi-primary-hover);
+    --bs-link-hover-color-rgb: var(--wi-primary-hover-rgb);
+
+    --bs-border-color: var(--wi-border);
+    --bs-border-radius: var(--wi-radius);
+    --bs-border-radius-sm: var(--wi-radius-sm);
+    --bs-border-radius-lg: var(--wi-radius-md);
+    --bs-border-radius-xl: var(--wi-radius-xl);
+    --bs-border-radius-pill: var(--wi-radius-pill);
+
+    --bs-primary: var(--wi-primary);
+    --bs-primary-rgb: var(--wi-primary-rgb);
+    --bs-primary-text-emphasis: var(--wi-primary-hover);
+    --bs-primary-bg-subtle: var(--wi-primary-subtle);
+    --bs-success: var(--wi-success);
+    --bs-success-rgb: var(--wi-success-rgb);
+    --bs-success-text-emphasis: var(--wi-success-text);
+    --bs-success-bg-subtle: var(--wi-success-bg);
+    --bs-success-border-subtle: var(--wi-success-border);
+    --bs-danger: var(--wi-danger);
+    --bs-danger-rgb: var(--wi-danger-rgb);
+    --bs-danger-text-emphasis: var(--wi-danger-text);
+    --bs-danger-bg-subtle: var(--wi-danger-bg);
+    --bs-danger-border-subtle: var(--wi-danger-border);
+    --bs-warning: var(--wi-accent);
+    --bs-warning-rgb: var(--wi-accent-rgb);
+    --bs-warning-text-emphasis: var(--wi-warning-text);
+    --bs-warning-bg-subtle: var(--wi-warning-bg);
+    --bs-warning-border-subtle: var(--wi-warning-border);
+    --bs-info-text-emphasis: var(--wi-info-text);
+    --bs-info-bg-subtle: var(--wi-info-bg);
+    --bs-info-border-subtle: var(--wi-info-border);
+}

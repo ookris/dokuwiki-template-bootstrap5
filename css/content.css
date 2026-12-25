@@ -1,0 +1,1711 @@
+/*
+ * bootstrap5 template: content elements of the DokuWiki core
+ *
+ * Tables (tableStyle and tableFullWidth options), code, footnotes, quotes, links, msg() messages and heading anchors
+ * (useAnchorJS). At the end the components of the bs5wrapper plugin: panels, accordion, callouts, alerts, labels,
+ * buttons, text, grid, navigation, tooltips and more.
+ * Colors only through the --wi-* variables (css/variables.less).
+ */
+
+/* ------------------------------------------------------------------ */
+/* Links in the content */
+
+.wi-page .page a {
+    text-decoration-color: var(--wi-link-underline);
+    text-underline-offset: .2em;
+}
+
+.wi-page .page a:hover {
+    text-decoration-color: currentColor;
+}
+
+/* missing page: red color and dashed underline */
+.dokuwiki a.wikilink2,
+.dokuwiki a.wikilink2:hover {
+    color: var(--wi-danger-text);
+    text-decoration: underline dashed;
+    text-decoration-color: currentColor;
+}
+
+/* link to the current page (e.g. in the sidebar and the index) */
+.dokuwiki span.curid a {
+    font-weight: 600;
+}
+
+/* external link: small icon after the text (same as in the sidebar) */
+.wi-page .page a.urlextern::after {
+    margin-left: .25rem;
+    font-family: bootstrap-icons;
+    font-size: .6875em;
+    content: "\f1c5"; /* bi-box-arrow-up-right */
+    vertical-align: .1em;
+    opacity: .6;
+}
+
+/* e-mail and network share: icon before the text */
+.wi-page .page a.mail::before,
+.wi-page .page a.windows::before {
+    margin-right: .25rem;
+    font-family: bootstrap-icons;
+    font-size: .875em;
+    vertical-align: -.05em;
+}
+
+.wi-page .page a.mail::before {
+    content: "\f32f"; /* bi-envelope */
+}
+
+.wi-page .page a.windows::before {
+    content: "\f3d7"; /* bi-folder */
+}
+
+/* media file and interwiki: core icons (lib/exe/css.php sets the background-image) */
+.dokuwiki a.mediafile,
+.dokuwiki a.interwiki {
+    padding-left: 1.4em;
+    background-repeat: no-repeat;
+    background-position: 0 center;
+    background-size: 1.1em;
+}
+
+[dir=rtl] .dokuwiki a.mediafile,
+[dir=rtl] .dokuwiki a.interwiki {
+    padding-right: 1.4em;
+    padding-left: 0;
+    background-position: right center;
+}
+
+/* ------------------------------------------------------------------ */
+/* Heading anchors (useAnchorJS, script.js) */
+
+.wi-anchor {
+    margin-left: .5rem;
+    padding: 0 .25rem;
+    border-radius: var(--wi-radius-xs);
+    color: var(--wi-text-muted);
+    font-size: .75em;
+    font-weight: 400;
+    text-decoration: none;
+    opacity: 0;
+    transition: opacity .15s;
+}
+
+.wi-page .page .wi-anchor {
+    text-decoration: none;
+}
+
+h1:hover > .wi-anchor,
+h2:hover > .wi-anchor,
+h3:hover > .wi-anchor,
+h4:hover > .wi-anchor,
+h5:hover > .wi-anchor,
+.wi-anchor:focus-visible {
+    opacity: 1;
+}
+
+.wi-anchor:hover {
+    color: var(--wi-primary);
+}
+
+/* touch screens have no hover: the anchor is always visible, but pale */
+@media (hover: none) {
+    .wi-anchor {
+        opacity: .5;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wi-anchor {
+        transition: none;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Collapsible sections on phones (collapsibleSections, script.js) */
+
+.wi-section-toggle {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+}
+
+.wi-section-toggle .bi {
+    flex: none;
+    font-size: .75em;
+    transition: transform .2s;
+}
+
+.wi-section-toggle[aria-expanded="true"] .bi {
+    transform: rotate(90deg);
+}
+
+.wi-section-toggle:focus-visible {
+    border-radius: var(--wi-radius-xs);
+    outline: 2px solid var(--wi-primary);
+    outline-offset: 2px;
+}
+
+.wi-section-heading {
+    display: flex;
+    align-items: center;
+}
+
+.wi-section-heading .wi-section-toggle {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+/* a collapsed section together with its edit button (div.secedit after the section) */
+.wi-section-collapsed,
+.wi-section-collapsed + .secedit {
+    display: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Tables (table.inline in div.table from the core) */
+/*
+ * Base look: 12 px radius, header on a light background, lines between rows.
+ * The tableStyle option adds wi-tables-* classes to #dokuwiki__site (Template::contentClasses()):
+ * striped, bordered (lines between columns), hover, condensed (smaller padding),
+ * responsive (horizontal scrolling of wide tables). tableFullWidth: wi-tables-full.
+ */
+
+.dokuwiki div.table {
+    max-width: 100%;
+    margin-bottom: 1.25rem;
+}
+
+/*
+ * The div.table wrapper from the core has the same class name as a Bootstrap table (.table). The Bootstrap 5 rule
+ * `.table > :not(caption) > * > *` then matches table rows (div.table > table > tbody > tr) and list items inside the
+ * wrapper (e.g. the notes of the user manager): background, padding and shadow. It is reset at this level;
+ * cells of real Bootstrap tables (.table) are not affected.
+ */
+.dokuwiki div.table > :not(caption) > * > * {
+    padding: 0;
+    color: inherit;
+    background-color: transparent;
+    border-bottom-width: 0;
+    box-shadow: none;
+}
+
+.wi-tables-responsive div.table {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* scrollable table with focus (script.js, initA11y): arrow keys scroll it horizontally */
+.wi-tables-responsive div.table:focus-visible {
+    border-radius: var(--wi-radius-md);
+    outline: 2px solid var(--wi-primary);
+    outline-offset: 2px;
+}
+
+.dokuwiki table.inline {
+    margin-bottom: 1.25rem;
+    border: 1px solid var(--wi-border);
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: var(--wi-radius-md);
+    overflow: hidden; /* rounded corners clip the cell backgrounds */
+    background: var(--wi-surface);
+    font-size: .875rem;
+}
+
+.dokuwiki div.table table.inline {
+    margin-bottom: 0;
+}
+
+.wi-tables-full table.inline {
+    width: 100%;
+}
+
+.dokuwiki table.inline th,
+.dokuwiki table.inline td {
+    padding: .625rem 1rem;
+    border-top: 1px solid var(--wi-border-soft);
+    vertical-align: top;
+    text-align: left; /* no alignment in the content: left (DokuWiki adds leftalign, centeralign, rightalign) */
+}
+
+[dir=rtl] .dokuwiki table.inline th,
+[dir=rtl] .dokuwiki table.inline td {
+    text-align: right;
+}
+
+.dokuwiki table.inline .leftalign {
+    text-align: left;
+}
+
+.dokuwiki table.inline .centeralign {
+    text-align: center;
+}
+
+.dokuwiki table.inline .rightalign {
+    text-align: right;
+}
+
+/* no line above the first table row (the table provides the frame) */
+.dokuwiki table.inline > :first-child > tr:first-child > th,
+.dokuwiki table.inline > :first-child > tr:first-child > td {
+    border-top: 0;
+}
+
+.dokuwiki table.inline th {
+    background: var(--wi-surface-subtle);
+    color: var(--wi-text-neu);
+    font-weight: 600;
+}
+
+.dokuwiki table.inline thead th {
+    border-bottom: 1px solid var(--wi-border);
+}
+
+.dokuwiki table.inline thead + tbody > tr:first-child > * {
+    border-top: 0;
+}
+
+.dokuwiki table.inline td > :last-child,
+.dokuwiki table.inline th > :last-child {
+    margin-bottom: 0;
+}
+
+/* condensed */
+.wi-tables-condensed table.inline th,
+.wi-tables-condensed table.inline td {
+    padding: .375rem .625rem;
+}
+
+/* striped: every second content row (th cells keep their background) */
+.wi-tables-striped table.inline tbody tr:nth-child(even) td {
+    background: var(--wi-surface-subtle);
+}
+
+/* hover */
+.wi-tables-hover table.inline tbody tr:hover td {
+    background: var(--wi-primary-subtle);
+}
+
+/* bordered: lines between columns as well */
+.wi-tables-bordered table.inline th + th,
+.wi-tables-bordered table.inline th + td,
+.wi-tables-bordered table.inline td + td,
+.wi-tables-bordered table.inline td + th {
+    border-left: 1px solid var(--wi-border-soft);
+}
+
+/* a cell spanning rows (rowspan) starts in column 1, but the following rows start at column 2 */
+.wi-tables-bordered table.inline tr:has(> [rowspan]) ~ tr > :first-child {
+    border-left: 1px solid var(--wi-border-soft);
+}
+
+[dir=rtl] .wi-tables-bordered table.inline th + th,
+[dir=rtl] .wi-tables-bordered table.inline th + td,
+[dir=rtl] .wi-tables-bordered table.inline td + td,
+[dir=rtl] .wi-tables-bordered table.inline td + th {
+    border-right: 1px solid var(--wi-border-soft);
+    border-left: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Code */
+
+/* inline (monospaced text) */
+.dokuwiki code {
+    padding: .125em .375em;
+    border-radius: var(--wi-radius-xs);
+    background: var(--wi-surface-alt);
+    color: var(--wi-heading);
+    font-size: .875em;
+    overflow-wrap: anywhere;
+}
+
+/* blocks: <code>, <file>, two-space indent (pre.code); no wrapping, so columns in command output stay aligned */
+.dokuwiki pre {
+    margin-bottom: 1.25rem;
+    padding: .875rem 1rem;
+    border: 0;
+    border-radius: var(--wi-radius);
+    background: var(--wi-code-bg);
+    color: var(--wi-code-text);
+    font-family: var(--wi-font-mono);
+    font-size: .8125rem;
+    line-height: 1.6;
+    white-space: pre;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    tab-size: 4;
+}
+
+.dokuwiki pre code {
+    padding: 0;
+    background: none;
+    color: inherit;
+    font-size: inherit;
+    overflow-wrap: normal;
+}
+
+/* space for the "Copy" button (added by the core script) */
+.dokuwiki pre.code,
+.dokuwiki pre.file {
+    padding-right: 5.5rem;
+}
+
+.dokuwiki pre:focus-visible {
+    outline: 2px solid var(--wi-primary);
+    outline-offset: 2px;
+}
+
+/* <code> and <file> with a file name: download link above the block */
+.dokuwiki dl.code,
+.dokuwiki dl.file {
+    margin-bottom: 1.25rem;
+}
+
+.dokuwiki dl.code dt,
+.dokuwiki dl.file dt {
+    display: inline-block;
+    max-width: 100%;
+    padding: .3125rem .75rem;
+    border-radius: var(--wi-radius-sm) var(--wi-radius-sm) 0 0;
+    background: var(--wi-code-bg);
+    font-family: var(--wi-font-mono);
+    font-size: .75rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.wi-page .page dl.code dt a,
+.wi-page .page dl.file dt a {
+    color: var(--wi-code-text);
+    text-decoration: none;
+}
+
+.wi-page .page dl.code dt a:hover,
+.wi-page .page dl.file dt a:hover {
+    text-decoration: underline;
+}
+
+/* the file icon of the core is dark and disappears on the block background: download icon instead */
+.dokuwiki dl.code dt a.mediafile,
+.dokuwiki dl.file dt a.mediafile {
+    padding-left: 0;
+    background-image: none !important;
+}
+
+.dokuwiki dl.code dt a::before,
+.dokuwiki dl.file dt a::before {
+    margin-right: .375rem;
+    font-family: bootstrap-icons;
+    content: "\f30a"; /* bi-download */
+    vertical-align: -.1em;
+}
+
+.dokuwiki dl.code dd,
+.dokuwiki dl.file dd {
+    margin: 0;
+}
+
+.dokuwiki dl.code dd pre,
+.dokuwiki dl.file dd pre {
+    margin-bottom: 0;
+    border-top-left-radius: 0;
+}
+
+/* "Copy" button (lib/scripts/page.js, class code-copy-btn) */
+.dokuwiki .code-copy-btn {
+    top: .5rem;
+    right: .5rem;
+    padding: .125rem .5rem;
+    border: 1px solid var(--wi-code-border);
+    border-radius: var(--wi-radius-xs);
+    background: var(--wi-code-bg);
+    color: var(--wi-code-text);
+    font-family: var(--wi-font-body);
+    font-size: .75rem;
+    line-height: 1.5;
+    opacity: 0; /* visible when hovering the block: long lines scroll below the button */
+    transition: opacity .15s;
+}
+
+.dokuwiki pre:hover .code-copy-btn,
+.dokuwiki .code-copy-btn:focus-visible {
+    opacity: 1;
+}
+
+/* touch screens have no hover: the button is always visible */
+@media (hover: none) {
+    .dokuwiki .code-copy-btn {
+        opacity: .85;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dokuwiki .code-copy-btn {
+        transition: none;
+    }
+}
+
+.dokuwiki .code-copy-btn:focus-visible {
+    outline: 2px solid var(--wi-code-text);
+    outline-offset: 1px;
+}
+
+/*
+ * GeSHi syntax highlighting on a dark background. The colors in lib/styles/geshi.less are chosen for a light background
+ * (e.g. black keywords), so they are replaced by group: comments (co*, also coMULTI), keywords, strings, numbers,
+ * variables and expressions, methods. Only span elements: the "Copy" button has the class code-copy-btn, which also
+ * starts with "co". Contrast with --wi-code-bg: comments 6.7:1, the other groups from 9.3:1 (AA: 4.5:1).
+ */
+.dokuwiki pre.code span[class^="co"] {
+    color: var(--wi-code-comment);
+    font-style: italic;
+}
+
+.dokuwiki pre.code span[class^="kw"] {
+    color: var(--wi-code-keyword);
+    font-weight: 500;
+}
+
+.dokuwiki pre.code span[class^="st"],
+.dokuwiki pre.code span[class^="es"] {
+    color: var(--wi-code-string);
+    font-weight: 400;
+}
+
+.dokuwiki pre.code span[class^="nu"] {
+    color: var(--wi-code-number);
+}
+
+.dokuwiki pre.code span[class^="re"],
+.dokuwiki pre.code span[class^="sc"] {
+    color: var(--wi-code-variable);
+    font-weight: 400;
+}
+
+.dokuwiki pre.code span[class^="me"] {
+    color: var(--wi-code-method);
+}
+
+.dokuwiki pre.code span[class^="sy"],
+.dokuwiki pre.code span[class^="br"] {
+    color: var(--wi-code-text);
+    font-weight: 400;
+}
+
+/* ------------------------------------------------------------------ */
+/* Quotes and horizontal rule */
+
+.dokuwiki blockquote {
+    margin: 0 0 .75rem;
+    padding: .125rem 0 .125rem 1rem;
+    border-left: 3px solid var(--wi-border-strong);
+    color: var(--wi-text-neu);
+}
+
+/* quote within a quote (>> in wiki syntax) */
+.dokuwiki blockquote blockquote {
+    margin: .25rem 0 0;
+}
+
+.dokuwiki blockquote .no {
+    display: block;
+}
+
+[dir=rtl] .dokuwiki blockquote {
+    padding: .125rem 1rem .125rem 0;
+    border-right: 3px solid var(--wi-border-strong);
+    border-left: 0;
+}
+
+.wi-page .page hr {
+    margin: 2rem 0;
+    border: 0;
+    border-top: 1px solid var(--wi-border);
+    opacity: 1;
+}
+
+/* ------------------------------------------------------------------ */
+/* Footnotes */
+
+.dokuwiki sup a.fn_top {
+    padding: 0 .125rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.dokuwiki div.footnotes {
+    clear: both;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--wi-border);
+    color: var(--wi-text-neu);
+    font-size: .8125rem;
+}
+
+.dokuwiki div.fn {
+    display: flex;
+    gap: .375rem;
+    margin-bottom: .375rem;
+}
+
+.dokuwiki div.fn sup {
+    flex: none;
+    top: 0;
+    font-size: inherit;
+    line-height: inherit; /* Bootstrap: sup { line-height: 0 } */
+}
+
+.dokuwiki div.fn sup a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.dokuwiki div.fn .content {
+    min-width: 0;
+}
+
+.dokuwiki div.fn .content > :last-child {
+    margin-bottom: 0;
+}
+
+/* footnote preview when hovering its link (lib/scripts/page.js, #insitu__fn) */
+.dokuwiki div.insitu-footnote {
+    max-width: ~"min(28rem, calc(100vw - 2rem))";
+    padding: .75rem 1rem;
+    border: 1px solid var(--wi-border);
+    border-radius: var(--wi-radius-md);
+    background: var(--wi-surface);
+    box-shadow: 0 .5rem 1.5rem ~"rgba(var(--wi-shadow-rgb), .12)";
+    color: var(--wi-text);
+    font-size: .8125rem;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.dokuwiki div.insitu-footnote > :last-child {
+    margin-bottom: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* msg() messages (core: div.error / div.info / div.success / div.notify) */
+/* Like alerts: light background, dark text, Bootstrap Icons instead of the core images */
+
+.dokuwiki div.error,
+.dokuwiki div.info,
+.dokuwiki div.success,
+.dokuwiki div.notify {
+    position: relative;
+    margin: 0 0 .75rem;
+    padding: .75rem 1rem .75rem 2.75rem;
+    border: 1px solid;
+    border-radius: var(--wi-radius-md);
+    background-image: none;
+    font-size: .875rem;
+    line-height: 1.5;
+    overflow: visible;
+    overflow-wrap: break-word;
+}
+
+.dokuwiki div.error::before,
+.dokuwiki div.info::before,
+.dokuwiki div.success::before,
+.dokuwiki div.notify::before {
+    position: absolute;
+    top: .75rem;
+    left: 1rem;
+    font-family: bootstrap-icons;
+    font-size: 1rem;
+    line-height: 1.3125rem; /* one line of text .875rem × 1.5 */
+}
+
+[dir=rtl] .dokuwiki div.error,
+[dir=rtl] .dokuwiki div.info,
+[dir=rtl] .dokuwiki div.success,
+[dir=rtl] .dokuwiki div.notify {
+    padding: .75rem 2.75rem .75rem 1rem;
+}
+
+[dir=rtl] .dokuwiki div.error::before,
+[dir=rtl] .dokuwiki div.info::before,
+[dir=rtl] .dokuwiki div.success::before,
+[dir=rtl] .dokuwiki div.notify::before {
+    right: 1rem;
+    left: auto;
+}
+
+.dokuwiki div.info {
+    border-color: var(--wi-info-border);
+    background-color: var(--wi-info-bg);
+    color: var(--wi-info-text);
+}
+
+.dokuwiki div.info::before {
+    content: "\f430"; /* bi-info-circle-fill */
+}
+
+.dokuwiki div.success {
+    border-color: var(--wi-success-border);
+    background-color: var(--wi-success-bg);
+    color: var(--wi-success-text);
+}
+
+.dokuwiki div.success::before {
+    content: "\f26a"; /* bi-check-circle-fill */
+}
+
+.dokuwiki div.notify {
+    border-color: var(--wi-warning-border);
+    background-color: var(--wi-warning-bg);
+    color: var(--wi-warning-text);
+}
+
+.dokuwiki div.notify::before {
+    content: "\f33a"; /* bi-exclamation-triangle-fill */
+}
+
+.dokuwiki div.error {
+    border-color: var(--wi-danger-border);
+    background-color: var(--wi-danger-bg);
+    color: var(--wi-danger-text);
+}
+
+.dokuwiki div.error::before {
+    content: "\f622"; /* bi-x-circle-fill */
+}
+
+.dokuwiki div.error a,
+.dokuwiki div.info a,
+.dokuwiki div.success a,
+.dokuwiki div.notify a {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+/* messages above the content card */
+.wi-main > div.error,
+.wi-main > div.info,
+.wi-main > div.success,
+.wi-main > div.notify {
+    margin-bottom: 1rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Images and frames in a narrow column */
+/*
+ * Images are never wider than their column. The vshare video frame has its size in the style attribute (425×239 px),
+ * so the height is calculated from the 16/9 aspect-ratio of the plugin. The space below the frame:
+ * the plugin sets no margin, which left the next heading right below the video.
+ */
+
+.dokuwiki .page img {
+    max-width: 100%;
+    height: auto;
+}
+
+/*
+ * Image inside a link (a.media > img): with img.medialeft/mediaright the link is 0×0 px because the image floats,
+ * so the focus outline of the link is invisible. It is drawn on the image instead (keyboard navigation).
+ */
+.dokuwiki .page a.media:focus-visible:has(> img) {
+    outline: 0;
+}
+
+.dokuwiki .page a.media:focus-visible > img {
+    outline: 2px solid var(--wi-primary);
+    outline-offset: 2px;
+}
+
+.dokuwiki .page iframe {
+    max-width: 100%;
+}
+
+.dokuwiki .page iframe.vshare {
+    height: auto !important;
+    margin-bottom: 1rem;
+}
+
+/*
+ * On phones text does not wrap around video frames: only a few letters per line fit next to a frame
+ * (images with captions: all.css of the plugin). Plain images next to text take at most half of the column.
+ */
+@media (max-width: 575.98px) {
+    .dokuwiki .page iframe.vshare__left,
+    .dokuwiki .page iframe.vshare__right {
+        float: none;
+        margin: 0 0 1rem;
+    }
+
+    .dokuwiki .page img.medialeft,
+    .dokuwiki .page img.mediaright {
+        max-width: 50%;
+    }
+}
+
+/* ================================================================== */
+/* Components of the bs5wrapper plugin */
+/* HTML: lib/plugins/bs5wrapper */
+
+/* ------------------------------------------------------------------ */
+/* Panel <panel>: .card.wi-card.wi-card-{type}                        */
+
+.wi-card {
+    --bs-card-border-color: var(--wi-border);
+    --bs-card-border-radius: var(--wi-radius-md);
+    --bs-card-inner-border-radius: calc(var(--wi-radius-md) - 1px);
+    --bs-card-cap-bg: var(--wi-surface-subtle);
+    --bs-card-cap-color: var(--wi-heading);
+    --bs-card-cap-padding-y: .625rem;
+    --bs-card-cap-padding-x: 1rem;
+    --bs-card-spacer-y: .875rem;
+    --bs-card-spacer-x: 1rem;
+    --bs-card-bg: var(--wi-surface);
+    margin: 0 0 1rem;
+    overflow: hidden; /* rounded corners also for tables and images in the content */
+}
+
+.wi-card > .card-header {
+    border-bottom-color: var(--wi-border);
+}
+
+.wi-card .card-title {
+    margin: 0;
+    color: inherit;
+    font-size: .9375rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.wi-card .card-title .bi {
+    margin-right: .25rem;
+}
+
+.wi-card .card-subtitle {
+    margin-top: .125rem;
+    color: var(--wi-text-muted);
+    font-size: .8125rem;
+}
+
+.wi-card > .card-body > :last-child,
+.wi-card > .card-body > .table:last-child > table {
+    margin-bottom: 0;
+}
+
+/* wiki headings in panels and accordion items: smaller than in the page content */
+:is(.wi-card > .card-body, .wi-accordion .accordion-body) :is(h1, h2, h3) {
+    margin: 1rem 0 .5rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+:is(.wi-card > .card-body, .wi-accordion .accordion-body) :is(h4, h5) {
+    margin: .875rem 0 .5rem;
+    font-size: 1.0625rem;
+    font-weight: 700;
+}
+
+:is(.wi-card > .card-body, .wi-accordion .accordion-body, .wi-col) > :is(h1, h2, h3, h4, h5):first-child {
+    margin-top: 0;
+}
+
+.wi-card > .card-footer {
+    border-top-color: var(--wi-border);
+    color: var(--wi-text-muted);
+    font-size: .875rem;
+}
+
+/* headers by type: primary in full color, others light with dark text */
+.wi-card-primary {
+    --bs-card-cap-bg: var(--wi-primary);
+    --bs-card-cap-color: var(--wi-on-primary);
+}
+
+.wi-card-primary > .card-header {
+    border-bottom-color: var(--wi-primary);
+}
+
+.wi-card-primary .card-subtitle {
+    color: inherit;
+    opacity: .85;
+}
+
+/* footer on --wi-primary: light text (--wi-text-muted would be unreadable there) */
+.wi-card-primary > .card-footer {
+    border-top-color: var(--wi-primary);
+    color: color-mix(in srgb, var(--wi-on-primary) 85%, transparent);
+}
+
+.wi-card-info { --bs-card-cap-bg: var(--wi-info-bg); --bs-card-cap-color: var(--wi-info-text); }
+.wi-card-success { --bs-card-cap-bg: var(--wi-success-bg); --bs-card-cap-color: var(--wi-success-text); }
+.wi-card-warning { --bs-card-cap-bg: var(--wi-warning-bg); --bs-card-cap-color: var(--wi-warning-text); }
+.wi-card-danger { --bs-card-cap-bg: var(--wi-danger-bg); --bs-card-cap-color: var(--wi-danger-text); }
+
+.wi-card-info > .card-header { border-bottom-color: var(--wi-info-border); }
+.wi-card-success > .card-header { border-bottom-color: var(--wi-success-border); }
+.wi-card-warning > .card-header { border-bottom-color: var(--wi-warning-border); }
+.wi-card-danger > .card-header { border-bottom-color: var(--wi-danger-border); }
+
+/* section edit button of a panel (core: div.secedit after the panel) closer to the panel */
+.wi-card + .secedit {
+    margin-top: -.5rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Accordion <accordion> + <panel>                                     */
+
+.wi-accordion {
+    --bs-accordion-color: var(--wi-text);
+    --bs-accordion-bg: var(--wi-surface);
+    --bs-accordion-border-color: var(--wi-border);
+    --bs-accordion-border-radius: var(--wi-radius-md);
+    --bs-accordion-inner-border-radius: calc(var(--wi-radius-md) - 1px);
+    --bs-accordion-btn-padding-y: .75rem;
+    --bs-accordion-btn-padding-x: 1rem;
+    --bs-accordion-btn-color: var(--wi-heading);
+    --bs-accordion-btn-focus-box-shadow: 0 0 0 .2rem var(--wi-primary-subtle);
+    --bs-accordion-body-padding-y: .875rem;
+    --bs-accordion-body-padding-x: 1rem;
+    --bs-accordion-active-color: var(--wi-primary-hover);
+    --bs-accordion-active-bg: var(--wi-primary-subtle);
+    --bs-accordion-btn-active-icon: var(--bs-accordion-btn-icon);
+    margin: 0 0 1rem;
+}
+
+.wi-accordion .accordion-header {
+    margin: 0;
+}
+
+.wi-accordion .accordion-button {
+    gap: .5rem;
+    font-family: var(--wi-font-heading);
+    font-size: .9375rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.wi-accordion .accordion-button:focus-visible {
+    outline: 2px solid var(--wi-primary);
+    outline-offset: -2px;
+}
+
+.wi-accordion-subtitle {
+    margin-left: .25rem;
+    color: var(--wi-text-muted);
+    font-family: var(--wi-font-body);
+    font-size: .8125rem;
+    font-weight: 400;
+}
+
+.wi-accordion .accordion-body > :last-child {
+    margin-bottom: 0;
+}
+
+.wi-accordion-footer {
+    margin-top: .75rem;
+    padding-top: .625rem;
+    border-top: 1px solid var(--wi-border);
+    color: var(--wi-text-muted);
+    font-size: .875rem;
+}
+
+/*
+ * Section edit button: a row at the bottom of an open item, inside its frame (as a float it fell out of it).
+ * A collapsed item has no button. The core script (page.js, sectionHighlight) wraps the header, the content and the
+ * button in div.section_highlight_wrapper, so the Bootstrap child selector rules for the radii are repeated here.
+ */
+.wi-accordion-item .accordion-collapse ~ .secedit {
+    display: flex;
+    float: none;
+    justify-content: flex-end;
+    margin: 0;
+    padding: 0 1rem .75rem;
+}
+
+.wi-accordion-item .accordion-collapse:not(.show) ~ .secedit {
+    display: none;
+}
+
+.no-js .wi-accordion-item .accordion-collapse ~ .secedit {
+    display: flex;
+}
+
+/*
+ * First and last item. Bootstrap uses :first-of-type and :last-of-type, but a wiki heading inside <accordion> adds a div
+ * with an edit button before or after the items, and those selectors no longer match.
+ */
+.wi-accordion-item:not(.wi-accordion-item ~ .wi-accordion-item) {
+    border-top: var(--bs-accordion-border-width) solid var(--bs-accordion-border-color);
+    border-top-left-radius: var(--bs-accordion-border-radius);
+    border-top-right-radius: var(--bs-accordion-border-radius);
+}
+
+.wi-accordion-item:not(.wi-accordion-item ~ .wi-accordion-item) > .section_highlight_wrapper > .accordion-header .accordion-button,
+.wi-accordion-item:not(.wi-accordion-item ~ .wi-accordion-item) > .accordion-header .accordion-button {
+    border-top-left-radius: var(--bs-accordion-inner-border-radius);
+    border-top-right-radius: var(--bs-accordion-inner-border-radius);
+}
+
+.wi-accordion-item:not(:has(~ .wi-accordion-item)) {
+    border-bottom-right-radius: var(--bs-accordion-border-radius);
+    border-bottom-left-radius: var(--bs-accordion-border-radius);
+}
+
+.wi-accordion-item:not(:has(~ .wi-accordion-item)) > .section_highlight_wrapper > .accordion-header .accordion-button.collapsed,
+.wi-accordion-item:not(:has(~ .wi-accordion-item)) > .accordion-header .accordion-button.collapsed {
+    border-bottom-right-radius: var(--bs-accordion-inner-border-radius);
+    border-bottom-left-radius: var(--bs-accordion-inner-border-radius);
+}
+
+/* section highlighted when hovering its edit button: no shadow, which would leave the frame */
+.wi-accordion-item > .section_highlight {
+    border-radius: inherit;
+    box-shadow: none;
+}
+
+/* without JS all items are expanded (the content stays readable) */
+.no-js .wi-accordion .accordion-collapse.collapse {
+    display: block;
+}
+
+.no-js .wi-accordion .accordion-button {
+    cursor: default;
+}
+
+.no-js .wi-accordion .accordion-button::after {
+    display: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Callout <callout>: .wi-callout.wi-callout-{type}                    */
+/* Like messages (light background, dark text), with a title and an icon */
+
+.wi-callout {
+    --wi-callout-bg: var(--wi-surface-subtle);
+    --wi-callout-border: var(--wi-border);
+    --wi-callout-text: var(--wi-text);
+    --wi-callout-accent: var(--wi-heading);
+    display: flex;
+    gap: .75rem;
+    margin: 0 0 1rem;
+    padding: .875rem 1.125rem;
+    border: 1px solid var(--wi-callout-border);
+    border-radius: var(--wi-radius-md);
+    background: var(--wi-callout-bg);
+    color: var(--wi-callout-text);
+    overflow-wrap: break-word;
+}
+
+.wi-callout-primary { --wi-callout-bg: var(--wi-primary-subtle); --wi-callout-border: var(--wi-info-border); --wi-callout-text: var(--wi-primary-hover); --wi-callout-accent: var(--wi-primary-hover); }
+.wi-callout-info { --wi-callout-bg: var(--wi-info-bg); --wi-callout-border: var(--wi-info-border); --wi-callout-text: var(--wi-info-text); --wi-callout-accent: var(--wi-info-text); }
+.wi-callout-success { --wi-callout-bg: var(--wi-success-bg); --wi-callout-border: var(--wi-success-border); --wi-callout-text: var(--wi-success-text); --wi-callout-accent: var(--wi-success-text); }
+.wi-callout-warning { --wi-callout-bg: var(--wi-warning-bg); --wi-callout-border: var(--wi-warning-border); --wi-callout-text: var(--wi-warning-text); --wi-callout-accent: var(--wi-warning-text); }
+.wi-callout-danger { --wi-callout-bg: var(--wi-danger-bg); --wi-callout-border: var(--wi-danger-border); --wi-callout-text: var(--wi-danger-text); --wi-callout-accent: var(--wi-danger-text); }
+
+/* color attribute: color of the border and the icon (variable set in the style of the element) */
+.wi-callout[style*="--wi-callout-color"] {
+    border-color: var(--wi-callout-color);
+    --wi-callout-accent: var(--wi-callout-color);
+}
+
+.wi-callout-icon {
+    flex: none;
+    color: var(--wi-callout-accent);
+    font-size: 1.25rem;
+    line-height: 1.2;
+}
+
+.wi-callout-title {
+    margin: 0 0 .25rem;
+    color: var(--wi-callout-accent);
+    font-size: .9375rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.wi-callout-body {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: .875rem;
+    line-height: 1.55;
+}
+
+.wi-callout-body > :last-child {
+    margin-bottom: 0;
+}
+
+.wi-callout-body p,
+.wi-callout-body ul,
+.wi-callout-body ol {
+    margin-bottom: .5rem;
+}
+
+.wi-page .page .wi-callout a,
+.wi-page .page .wi-alert a:not(.btn) {
+    color: inherit;
+    font-weight: 600;
+    text-decoration-color: currentColor;
+}
+
+/* ------------------------------------------------------------------ */
+/* Alert <alert>: .alert.alert-{type}.wi-alert                         */
+
+.wi-alert {
+    --bs-alert-padding-x: 1rem;
+    --bs-alert-padding-y: .75rem;
+    --bs-alert-margin-bottom: 1rem;
+    --bs-alert-border-radius: var(--wi-radius-md);
+    display: flex;
+    gap: .625rem;
+    font-size: .875rem;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+}
+
+.wi-alert.alert-info { --bs-alert-bg: var(--wi-info-bg); --bs-alert-border-color: var(--wi-info-border); --bs-alert-color: var(--wi-info-text); --bs-alert-link-color: var(--wi-info-text); }
+.wi-alert.alert-success { --bs-alert-bg: var(--wi-success-bg); --bs-alert-border-color: var(--wi-success-border); --bs-alert-color: var(--wi-success-text); --bs-alert-link-color: var(--wi-success-text); }
+.wi-alert.alert-warning { --bs-alert-bg: var(--wi-warning-bg); --bs-alert-border-color: var(--wi-warning-border); --bs-alert-color: var(--wi-warning-text); --bs-alert-link-color: var(--wi-warning-text); }
+.wi-alert.alert-danger { --bs-alert-bg: var(--wi-danger-bg); --bs-alert-border-color: var(--wi-danger-border); --bs-alert-color: var(--wi-danger-text); --bs-alert-link-color: var(--wi-danger-text); }
+
+.wi-alert-icon {
+    flex: none;
+    font-size: 1rem;
+    line-height: 1.3125rem; /* one line of text */
+}
+
+.wi-alert-body > :last-child {
+    margin-bottom: 0;
+}
+
+.wi-alert-body p {
+    margin-bottom: .5rem;
+}
+
+.wi-alert.alert-dismissible {
+    padding-right: 3rem;
+}
+
+.wi-alert .btn-close {
+    padding: 1rem;
+}
+
+/* without JS the close button does not work */
+.no-js .wi-alert .btn-close {
+    display: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Label <label>: .badge.wi-pill.wi-pill-{type} */
+/* 12 px, 700, light background and dark text in the color of the type */
+
+.wi-pill {
+    --bs-badge-padding-x: .5625rem;
+    --bs-badge-padding-y: .1875rem;
+    --bs-badge-font-size: .75rem;
+    --bs-badge-font-weight: 700;
+    --bs-badge-border-radius: var(--wi-radius-xs);
+    background: var(--wi-surface-alt);
+    color: var(--wi-text);
+    line-height: 1.4;
+    white-space: normal; /* long labels in narrow table cells */
+    vertical-align: .05em;
+}
+
+.wi-pill-primary { background: var(--wi-primary-subtle); color: var(--wi-primary-hover); }
+.wi-pill-info { background: var(--wi-info-bg); color: var(--wi-info-text); }
+.wi-pill-warning { background: var(--wi-accent-subtle); color: var(--wi-accent-text); }
+
+.wi-pill-success {
+    background: var(--wi-success-bg);
+    background: color-mix(in srgb, var(--wi-success) 20%, var(--wi-surface)); /* 5.7:1 */
+    color: var(--wi-success-text);
+}
+
+.wi-pill-danger {
+    background: var(--wi-danger-bg);
+    background: color-mix(in srgb, var(--wi-danger) 16%, var(--wi-surface)); /* 6.5:1 */
+    color: var(--wi-danger-text);
+}
+
+.wi-pill .bi {
+    margin-right: .125rem;
+}
+
+div.wi-pill {
+    display: inline-block;
+}
+
+/* ------------------------------------------------------------------ */
+/* Button <button>: a.btn.btn-{type}.wi-btn */
+/* 44 px high, 10 px radius, 600 14 px */
+
+.wi-btn {
+    --bs-btn-padding-x: 1.125rem;
+    --bs-btn-padding-y: .625rem;
+    --bs-btn-font-family: var(--wi-font-body);
+    --bs-btn-font-size: .875rem;
+    --bs-btn-font-weight: 600;
+    --bs-btn-line-height: 1.5;
+    --bs-btn-border-radius: var(--wi-radius);
+    --bs-btn-focus-box-shadow: 0 0 0 .2rem var(--wi-primary-subtle);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .375rem;
+    min-height: 2.75rem;
+    margin: .125rem 0;
+}
+
+.wi-btn.btn-sm {
+    --bs-btn-padding-x: .75rem;
+    --bs-btn-padding-y: .25rem;
+    --bs-btn-font-size: .8125rem;
+    --bs-btn-border-radius: var(--wi-radius-sm);
+    min-height: 2rem;
+}
+
+.wi-btn.btn-lg {
+    --bs-btn-padding-x: 1.5rem;
+    --bs-btn-padding-y: .75rem;
+    --bs-btn-font-size: 1rem;
+    min-height: 3.25rem;
+}
+
+.wi-btn:focus-visible {
+    outline: 2px solid var(--wi-primary);
+    outline-offset: 2px;
+}
+
+.wi-btn.btn-primary {
+    --bs-btn-color: var(--wi-on-primary);
+    --bs-btn-bg: var(--wi-primary);
+    --bs-btn-border-color: var(--wi-primary);
+    --bs-btn-hover-color: var(--wi-on-primary);
+    --bs-btn-hover-bg: var(--wi-primary-hover);
+    --bs-btn-hover-border-color: var(--wi-primary-hover);
+    --bs-btn-active-color: var(--wi-on-primary);
+    --bs-btn-active-bg: var(--wi-primary-hover);
+    --bs-btn-active-border-color: var(--wi-primary-hover);
+    --bs-btn-disabled-color: var(--wi-on-primary);
+    --bs-btn-disabled-bg: var(--wi-primary);
+    --bs-btn-disabled-border-color: var(--wi-primary);
+}
+
+/* default: white background with a border */
+.wi-btn.btn-outline-secondary {
+    --bs-btn-color: var(--wi-heading);
+    --bs-btn-bg: var(--wi-surface);
+    --bs-btn-border-color: var(--wi-border-strong);
+    --bs-btn-hover-color: var(--wi-heading);
+    --bs-btn-hover-bg: var(--wi-surface-alt);
+    --bs-btn-hover-border-color: var(--wi-border-strong);
+    --bs-btn-active-color: var(--wi-heading);
+    --bs-btn-active-bg: var(--wi-surface-alt);
+    --bs-btn-active-border-color: var(--wi-border-strong);
+    --bs-btn-disabled-color: var(--wi-text-muted);
+    --bs-btn-disabled-bg: var(--wi-surface);
+    --bs-btn-disabled-border-color: var(--wi-border);
+}
+
+/* success: dark green (white text on #16A34A has only 3.3:1) */
+.wi-btn.btn-success {
+    --bs-btn-color: var(--wi-on-primary);
+    --bs-btn-bg: var(--wi-success-text);
+    --bs-btn-border-color: var(--wi-success-text);
+    --bs-btn-hover-color: var(--wi-on-primary);
+    --bs-btn-hover-bg: color-mix(in srgb, var(--wi-success-text) 85%, #000);
+    --bs-btn-hover-border-color: color-mix(in srgb, var(--wi-success-text) 85%, #000);
+    --bs-btn-active-color: var(--wi-on-primary);
+    --bs-btn-active-bg: color-mix(in srgb, var(--wi-success-text) 85%, #000);
+    --bs-btn-active-border-color: color-mix(in srgb, var(--wi-success-text) 85%, #000);
+    --bs-btn-disabled-color: var(--wi-on-primary);
+    --bs-btn-disabled-bg: var(--wi-success-text);
+    --bs-btn-disabled-border-color: var(--wi-success-text);
+}
+
+/* warning: accent color with dark text */
+.wi-btn.btn-warning {
+    --bs-btn-color: var(--wi-on-accent);
+    --bs-btn-bg: var(--wi-accent);
+    --bs-btn-border-color: var(--wi-accent);
+    --bs-btn-hover-color: var(--wi-on-accent);
+    --bs-btn-hover-bg: color-mix(in srgb, var(--wi-accent) 88%, #000);
+    --bs-btn-hover-border-color: color-mix(in srgb, var(--wi-accent) 88%, #000);
+    --bs-btn-active-color: var(--wi-on-accent);
+    --bs-btn-active-bg: color-mix(in srgb, var(--wi-accent) 88%, #000);
+    --bs-btn-active-border-color: color-mix(in srgb, var(--wi-accent) 88%, #000);
+    --bs-btn-disabled-color: var(--wi-on-accent);
+    --bs-btn-disabled-bg: var(--wi-accent);
+    --bs-btn-disabled-border-color: var(--wi-accent);
+}
+
+/* info and danger: light background with dark text */
+.wi-btn.btn-info,
+.wi-btn.btn-danger {
+    --bs-btn-hover-color: var(--bs-btn-color);
+    --bs-btn-active-color: var(--bs-btn-color);
+    --bs-btn-disabled-color: var(--bs-btn-color);
+}
+
+.wi-btn.btn-info {
+    --bs-btn-color: var(--wi-info-text);
+    --bs-btn-bg: var(--wi-info-bg);
+    --bs-btn-border-color: var(--wi-info-border);
+    --bs-btn-hover-bg: var(--wi-info-border);
+    --bs-btn-hover-border-color: var(--wi-info-border);
+    --bs-btn-active-bg: var(--wi-info-border);
+    --bs-btn-active-border-color: var(--wi-info-border);
+    --bs-btn-disabled-bg: var(--wi-info-bg);
+    --bs-btn-disabled-border-color: var(--wi-info-border);
+}
+
+.wi-btn.btn-danger {
+    --bs-btn-color: var(--wi-danger-text);
+    --bs-btn-bg: var(--wi-danger-bg);
+    --bs-btn-bg: color-mix(in srgb, var(--wi-danger) 16%, var(--wi-surface)); /* same as the danger label */
+    --bs-btn-border-color: transparent;
+    --bs-btn-hover-bg: var(--wi-danger-border);
+    --bs-btn-hover-border-color: transparent;
+    --bs-btn-active-bg: var(--wi-danger-border);
+    --bs-btn-active-border-color: transparent;
+    --bs-btn-disabled-bg: var(--wi-danger-bg);
+    --bs-btn-disabled-border-color: transparent;
+}
+
+.wi-btn.btn-link {
+    --bs-btn-color: var(--wi-primary);
+    --bs-btn-hover-color: var(--wi-primary-hover);
+    --bs-btn-active-color: var(--wi-primary-hover);
+    --bs-btn-disabled-color: var(--wi-text-muted);
+}
+
+/* link to a missing page: button color instead of red text */
+.dokuwiki a.wi-btn.wikilink2,
+.dokuwiki a.wi-btn.wikilink2:hover {
+    color: var(--bs-btn-color);
+    text-decoration: none;
+}
+
+/* no external link icon on a button */
+.wi-page .page a.wi-btn::after {
+    content: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Text <text> / <TEXT> */
+
+.wi-text-justify {
+    text-align: justify;
+}
+
+div.wi-text > :last-child {
+    margin-bottom: 0;
+}
+
+div.wi-text.text-center img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ------------------------------------------------------------------ */
+/* Grid <grid>/<row> + <col> */
+
+.wi-grid {
+    --bs-gutter-x: 1rem;
+    margin-bottom: 0;
+}
+
+.wi-col > :last-child {
+    margin-bottom: 1rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Navigation <nav> in the page content (in the sidebar: css/layout.css) */
+
+.wi-page .page .wi-nav {
+    margin: 0 0 1rem;
+}
+
+.wi-page .page .wi-nav .nav {
+    --bs-nav-link-padding-x: .75rem;
+    --bs-nav-link-padding-y: .375rem;
+    --bs-nav-link-color: var(--wi-primary);
+    --bs-nav-link-hover-color: var(--wi-primary-hover);
+    --bs-nav-pills-border-radius: var(--wi-radius-sm);
+    --bs-nav-pills-link-active-bg: var(--wi-primary);
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+}
+
+.wi-page .page .wi-nav .nav-link {
+    text-decoration: none;
+}
+
+.wi-page .page .wi-nav .nav-link:hover {
+    background: var(--wi-surface-alt);
+}
+
+.wi-page .page .wi-nav .nav-link[aria-current="page"],
+.wi-page .page .wi-nav .nav-link.active {
+    background: var(--wi-primary);
+    color: var(--wi-on-primary);
+}
+
+/* ------------------------------------------------------------------ */
+/* Tooltip <tooltip> */
+
+.wi-tooltip {
+    border-bottom: 1px dotted currentColor;
+    cursor: help;
+}
+
+.wi-tooltip:focus-visible {
+    border-radius: 2px;
+    outline: 2px solid var(--wi-primary);
+    outline-offset: 2px;
+}
+
+/* Bootstrap tooltip bubble: footer colors, radius of the theme */
+.tooltip {
+    --bs-tooltip-bg: var(--wi-heading);
+    --bs-tooltip-color: var(--wi-surface); /* --wi-heading background: dark in the light theme, light in the dark one */
+    --bs-tooltip-border-radius: var(--wi-radius-sm);
+    --bs-tooltip-max-width: 18rem;
+    --bs-tooltip-padding-x: .625rem;
+    --bs-tooltip-padding-y: .375rem;
+    --bs-tooltip-font-size: .8125rem;
+    font-family: var(--wi-font-body);
+    line-height: 1.45;
+}
+
+/* ------------------------------------------------------------------ */
+/* Image with a caption [{{…|caption}}]: figure.wi-figure */
+/* Layout: all.css of the plugin. Looks like a card: white frame with the border of the theme. */
+
+.wi-figure {
+    padding: .375rem;
+    background: var(--wi-surface);
+    border: 1px solid var(--wi-border);
+    border-radius: var(--wi-radius-md);
+}
+
+.wi-figure-img {
+    border-radius: calc(var(--wi-radius-md) - .375rem);
+}
+
+.wi-figure-caption {
+    padding: .5rem .25rem .125rem;
+    color: var(--wi-text-neu);
+    font-size: .8125rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.wi-figure-zoom {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: var(--wi-radius-sm);
+    background: ~"rgba(var(--wi-shadow-rgb), .65)";
+    color: #fff;
+    font-size: .8125rem;
+    opacity: 0;
+    transition: opacity .15s ease-in-out;
+}
+
+.wi-figure-link:hover .wi-figure-zoom,
+.wi-figure-link:focus-visible .wi-figure-zoom {
+    opacity: 1;
+}
+
+.wi-figure-link:focus-visible {
+    border-radius: calc(var(--wi-radius-md) - .375rem);
+    outline: 2px solid var(--wi-primary);
+    outline-offset: 2px;
+}
+
+/* touch devices: the icon is always visible as there is no hover */
+@media (hover: none) {
+    .wi-figure-zoom {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wi-figure-zoom {
+        transition: none;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Gallery {{gallery>…}}: div.wi-gallery */
+
+.wi-gallery-item {
+    padding: .375rem;
+    background: var(--wi-surface);
+    border: 1px solid var(--wi-border);
+    border-radius: var(--wi-radius-md);
+    transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+}
+
+.wi-gallery-item:hover,
+.wi-gallery-item:focus-within {
+    border-color: var(--wi-primary);
+    box-shadow: 0 2px 8px ~"rgba(var(--wi-shadow-rgb), .08)";
+}
+
+.wi-gallery-img {
+    border-radius: calc(var(--wi-radius-md) - .375rem);
+}
+
+.wi-gallery-link:focus-visible {
+    border-radius: calc(var(--wi-radius-md) - .375rem);
+    outline: 2px solid var(--wi-primary);
+    outline-offset: 2px;
+}
+
+.wi-gallery-caption {
+    padding: .5rem .25rem .125rem;
+    font-size: .8125rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.wi-gallery-caption a {
+    color: var(--wi-text-neu);
+    text-decoration: none;
+}
+
+.wi-gallery-caption a:hover {
+    color: var(--wi-primary);
+    text-decoration: underline;
+}
+
+.wi-gallery-empty {
+    margin: 0 0 1rem;
+    color: var(--wi-text-muted);
+    font-style: italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wi-gallery-item {
+        transition: none;
+    }
+}
+
+/* gallery preview window (Bootstrap modal, script.js of the plugin) */
+.wi-lightbox {
+    --bs-modal-bg: var(--wi-surface);
+}
+
+.wi-lightbox .modal-content {
+    border: 0;
+    border-radius: var(--wi-radius-xl);
+}
+
+.wi-lightbox .modal-header {
+    padding: .75rem 1rem;
+    border-bottom-color: var(--wi-border);
+}
+
+.wi-lightbox-caption {
+    margin: 0;
+    color: var(--wi-heading);
+    font-family: var(--wi-font-heading);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.wi-lightbox-counter {
+    color: var(--wi-text-muted);
+    font-size: .8125rem;
+}
+
+.wi-lightbox-body {
+    min-height: 12rem;
+    padding: .75rem;
+    background: var(--wi-surface-alt);
+}
+
+.wi-lightbox-img {
+    border-radius: var(--wi-radius-sm);
+}
+
+.wi-lightbox-nav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid var(--wi-border);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--wi-surface) 92%, transparent);
+    color: var(--wi-heading);
+    font-size: 1.125rem;
+    box-shadow: 0 2px 8px ~"rgba(var(--wi-shadow-rgb), .15)";
+}
+
+.wi-lightbox-nav:hover {
+    border-color: var(--wi-primary);
+    color: var(--wi-primary);
+}
+
+.wi-lightbox-nav:focus-visible {
+    outline: 2px solid var(--wi-primary);
+    outline-offset: 2px;
+}
+
+.wi-lightbox-footer {
+    justify-content: flex-start;
+    padding: .5rem 1rem;
+    border-top-color: var(--wi-border);
+    font-size: .875rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Frame {{url>…}}: iframe.wi-iframe */
+
+.wi-iframe {
+    border: 1px solid var(--wi-border);
+    border-radius: var(--wi-radius-md);
+}
+
+.wi-iframe.wi-iframe-noborder {
+    border: 0;
+    border-radius: 0;
+}
+
+.wi-iframe-invalid {
+    color: var(--wi-text-muted);
+    font-style: italic;
+}
+
+/* ------------------------------------------------------------------ */
+/* vshare video in GDPR mode (gdpr = 1): clickable div.vshare */
+/*
+ * On click the plugin replaces the div with a frame and appends a <p> with the data transfer notice.
+ * Looks like a card with a play icon (instead of video.svg of the plugin); keyboard support: script.js of the template.
+ */
+
+.dokuwiki .page div.vshare {
+    position: relative;
+    max-width: 100%;
+    height: auto !important;
+    margin-bottom: 1rem;
+    padding: 1rem 1.25rem;
+    gap: .5rem;
+    background: var(--wi-surface-alt);
+    background-image: none;
+    border: 1px solid var(--wi-border);
+    border-radius: var(--wi-radius-md);
+    color: var(--wi-text);
+}
+
+.dokuwiki .page div.vshare::before {
+    content: "\f4f2"; /* bi-play-circle-fill */
+    font-family: "bootstrap-icons";
+    font-size: 2.75rem;
+    line-height: 1;
+    color: var(--wi-primary);
+}
+
+.dokuwiki .page div.vshare:hover,
+.dokuwiki .page div.vshare:focus-visible {
+    border-color: var(--wi-primary);
+}
+
+.dokuwiki .page div.vshare:focus-visible {
+    outline: 2px solid var(--wi-primary);
+    outline-offset: 2px;
+}
+
+.dokuwiki .page div.vshare h3 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.dokuwiki .page div.vshare p {
+    margin: 0;
+    max-width: 30rem;
+    color: var(--wi-text-neu);
+    font-size: .8125rem;
+    line-height: 1.45;
+}
+
+/* video without a title in the syntax: the plugin outputs an empty header */
+.dokuwiki .page div.vshare h3:empty {
+    display: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* nspages plugin: list of the pages of a namespace */
+/*
+ * The plugin outputs an underlined x-large header p.catpageheadline and div.catpagecol columns with the width in the
+ * style attribute (33%). Here the header looks like in the content, letters are small labels, and phones get one column
+ * (with three columns of about 95 px words were broken in the middle).
+ */
+
+#dokuwiki__site .plugin_nspages .catpageheadline {
+    margin: 0 0 .75rem;
+    color: var(--wi-heading);
+    font-family: var(--wi-font-heading);
+    font-size: 1.125rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+#dokuwiki__site .plugin_nspages .catpagechars {
+    display: inline-block;
+    min-width: 1.5rem;
+    margin: .5rem 0 .25rem;
+    padding: 0 .375rem;
+    border-radius: var(--wi-radius-xs);
+    background: var(--wi-primary-subtle);
+    color: var(--wi-primary-hover);
+    font-size: .8125rem;
+    font-weight: 700;
+    line-height: 1.5rem;
+    text-align: center;
+}
+
+#dokuwiki__site .plugin_nspages .catpagecol {
+    padding-right: 1rem;
+}
+
+@media (max-width: 575.98px) {
+    #dokuwiki__site .plugin_nspages .catpagecol {
+        float: none;
+        width: auto !important; /* width from the style attribute of the plugin */
+        padding-right: 0;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* bureaucracy plugin: forms */
+/*
+ * Fields and buttons use the core styles (core.css). The plugin marks missing fields in red (#F00);
+ * here the error color of the theme and a field border.
+ */
+
+#dokuwiki__site form.bureaucracy__plugin label.bureaucracy_error span {
+    color: var(--wi-danger-text);
+}
+
+#dokuwiki__site form.bureaucracy__plugin label.bureaucracy_error :is(input, select, textarea) {
+    border-color: var(--wi-danger);
+}
+
+#dokuwiki__site form.bureaucracy__plugin label sup {
+    color: var(--wi-danger);
+}

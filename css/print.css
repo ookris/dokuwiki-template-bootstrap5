@@ -1,0 +1,215 @@
+/*
+ * bootstrap5 template: print stylesheet, always in the light theme
+ *
+ * The screen stylesheets (template, layout, core, content, media) are "screen" in style.ini: DokuWiki wraps them in an
+ * @media screen block, so they do not apply in print and a nested @media print never matches.
+ * On paper these apply: Bootstrap, variables and fonts of the template (variables.less, fonts.less: "all"), "all" and
+ * "print" styles of plugins (e.g. bs5wrapper/all.css) and of the core, and this file. All print rules are here.
+ *
+ * The dark theme applies only on screen (variables.less), so the --wi-* variables have light values here.
+ * The dark variables of Bootstrap itself ([data-bs-theme=dark]) are switched off by script.js while printing
+ * (beforeprint/afterprint); the rule below remains for printing without JS.
+ */
+
+:root,
+[data-bs-theme] {
+    color-scheme: light;
+    --bs-secondary-bg: #E9ECEF;
+    --bs-tertiary-bg: #F8F9FA;
+    --bs-border-color-translucent: rgba(0, 0, 0, .175);
+    --bs-btn-close-filter: none;
+}
+
+body {
+    background: #fff;
+    color: #000;
+    font-size: 11pt;
+}
+
+/* Header: only the logo and the name of the wiki, to show where the printout comes from */
+.wi-header {
+    margin-bottom: 1rem;
+    padding-bottom: .5rem;
+    border-bottom: 1px solid var(--wi-border);
+}
+
+.wi-brand {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    color: #000;
+    text-decoration: none;
+}
+
+.wi-brand-logo {
+    width: 32px;
+    height: auto;
+}
+
+.wi-brand-title {
+    font-family: var(--wi-font-heading);
+    font-weight: 700;
+}
+
+.wi-brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.wi-brand-tagline {
+    color: var(--wi-text-muted);
+    font-size: 9pt;
+}
+
+/* Navigation, buttons and screen-only elements */
+.wi-header-search,
+.wi-header-actions,
+.wi-mainnav,
+.wi-menu-toggle,
+.wi-skip,
+.wi-breadcrumbs,
+.wi-sidebar,
+.wi-toc,
+.wi-page-toolbar,
+.wi-page .secedit,
+.wi-section-toggle .bi,
+.wi-anchor,
+.wi-figure-zoom,
+.dokuwiki .code-copy-btn,
+.wi-copy-btn,
+.wi-to-top,
+.wi-alert .btn-close,
+.wi-footer-links,
+.offcanvas,
+.offcanvas-backdrop,
+.modal,
+.tooltip,
+#qsearch__out {
+    display: none !important;
+}
+
+/* Collapsed elements are expanded: accordion (the collapse class of Bootstrap works in print as well) */
+.wi-accordion .accordion-collapse.collapse {
+    display: block !important;
+    height: auto !important;
+}
+
+.wi-accordion .accordion-button::after {
+    display: none;
+}
+
+/* Content */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--wi-font-heading);
+    color: #000;
+    break-after: avoid;
+}
+
+.page a {
+    color: #000;
+}
+
+.page img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* short elements are not split; <panel> cards and accordions can be longer than a sheet, so they may be split */
+figure,
+img,
+tr,
+.wi-callout,
+.wi-alert {
+    break-inside: avoid;
+}
+
+h1, h2, h3 {
+    font-weight: 700;
+}
+
+/* <button> buttons from the content: outline instead of a full background (default Bootstrap blue in print) */
+.page .btn {
+    border: 1px solid var(--wi-border-strong);
+    background: none;
+    color: #000;
+}
+
+/* <label> labels: background colors are in the screen stylesheet, without them white text would be invisible */
+.page .badge {
+    border: 1px solid var(--wi-border-strong);
+    background: none !important;
+    color: #000 !important;
+}
+
+.page code {
+    color: #000;
+}
+
+/* Tables (table.inline from the core) */
+.page table.inline {
+    border-collapse: collapse;
+    margin-bottom: 1rem;
+}
+
+.page table.inline th,
+.page table.inline td {
+    padding: .25rem .5rem;
+    border: 1px solid var(--wi-border-strong, #CBD5E1);
+    vertical-align: top;
+}
+
+.page table.inline th {
+    background: var(--wi-surface-alt, #F1F5F9);
+}
+
+/* <callout> and <alert> boxes: frame with a colored left edge */
+.wi-callout,
+.wi-alert {
+    margin-bottom: 1rem;
+    padding: .5rem .75rem;
+    border: 1px solid var(--wi-border);
+    border-left-width: 4px;
+}
+
+.wi-callout-primary { border-left-color: var(--wi-primary); }
+.wi-callout-info, .wi-alert.alert-info { border-left-color: var(--wi-info-border); }
+.wi-callout-success, .wi-alert.alert-success { border-left-color: var(--wi-success); }
+.wi-callout-warning, .wi-alert.alert-warning { border-left-color: var(--wi-accent); }
+.wi-callout-danger, .wi-alert.alert-danger { border-left-color: var(--wi-danger); }
+
+.wi-callout-title {
+    margin-bottom: .25rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.wi-callout-body > :last-child,
+.wi-alert-body > :last-child {
+    margin-bottom: 0;
+}
+
+/* Code: light background instead of the dark one on screen */
+.dokuwiki pre.code,
+.dokuwiki pre.file,
+.dokuwiki pre {
+    padding: .5rem .75rem;
+    border: 1px solid var(--wi-border);
+    background: #F8FAFC;
+    color: #000;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* Footer: only the license and the name of the wiki, no background */
+.wi-footer {
+    margin-top: 1.5rem;
+    padding-top: .5rem;
+    border-top: 1px solid var(--wi-border);
+    background: none;
+    color: #000;
+    font-size: 9pt;
+}
+
+.wi-footer a {
+    color: #000;
+}

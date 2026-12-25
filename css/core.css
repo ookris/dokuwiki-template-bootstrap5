@@ -1,0 +1,2059 @@
+/*
+ * bootstrap5 template: views of the DokuWiki core
+ *
+ * Buttons and form fields of the core (without Bootstrap classes), editor, preview, edit conflict, diff, history,
+ * recent changes, login, search, index and admin pages. The core outputs its own HTML, so the styles use its classes
+ * and IDs. Scope of the general styles: the content card and the media manager window,
+ * :is(.wi-page .page, .popup .dokuwiki), i.e. a specificity of two classes. This is enough to override the Bootstrap
+ * reset (e.g. button { margin: 0 }), while specific styles (section editing in layout.css, editor toolbar, "Copy" in
+ * content.css) have a higher specificity or come later. The elements themselves are in :where().
+ * Buttons with their own look and Bootstrap classes are excluded from the general button style.
+ * Colors only through the --wi-* variables (css/variables.less).
+ */
+
+/* ------------------------------------------------------------------ */
+/* Core buttons (DokuWiki and plugin forms in the content card) */
+/*
+ * Look of the default button; the main action of a form uses the primary color (below).
+ * Skipped are buttons with their own look: Bootstrap and template classes with "btn" and a hyphen (.btn, .btn-close,
+ * .wi-icon-btn), but not DokuWiki classes with an underscore (e.g. button.btn_preview of the styling plugin).
+ */
+
+:is(.wi-page .page, .popup .dokuwiki) :where(
+    button:not(.toolbutton, .pickerbutton, .code-copy-btn, .wi-section-toggle, .accordion-button, .nav-link, .ui-button, [class*="btn"]:not([class*="btn_"]), .secedit *),
+    input[type="submit"], input[type="button"], input[type="reset"]
+) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .375rem;
+    min-height: 2.25rem;
+    padding: .375rem .875rem;
+    border: 1px solid var(--wi-border-strong);
+    border-radius: var(--wi-radius-sm);
+    background: var(--wi-surface);
+    color: var(--wi-heading);
+    font: inherit;
+    font-size: .875rem;
+    font-weight: 600;
+    line-height: 1.3;
+    vertical-align: middle;
+    cursor: pointer;
+    transition: background-color .15s, border-color .15s, color .15s;
+}
+
+:is(.wi-page .page, .popup .dokuwiki) :where(
+    button:not(.toolbutton, .pickerbutton, .code-copy-btn, .wi-section-toggle, .accordion-button, .nav-link, .ui-button, [class*="btn"]:not([class*="btn_"]), .secedit *),
+    input[type="submit"], input[type="button"], input[type="reset"]
+):hover {
+    border-color: var(--wi-primary);
+    background: var(--wi-primary-subtle);
+    color: var(--wi-primary-hover);
+}
+
+:is(.wi-page .page, .popup .dokuwiki) :where(button, input[type="submit"], input[type="button"], input[type="reset"]):focus-visible {
+    outline: 2px solid var(--wi-primary);
+    outline-offset: 2px;
+}
+
+:is(.wi-page .page, .popup .dokuwiki) :where(button, input[type="submit"], input[type="button"], input[type="reset"]):disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+/* main action: saving a page (editor, conflict), login */
+:is(.wi-page .page) :where(
+    button[name="do[save]"], #dw__login button[type="submit"]
+) {
+    border-color: var(--wi-primary);
+    background: var(--wi-primary);
+    color: var(--wi-on-primary);
+}
+
+:is(.wi-page .page) :where(
+    button[name="do[save]"], #dw__login button[type="submit"]
+):hover {
+    border-color: var(--wi-primary-hover);
+    background: var(--wi-primary-hover);
+    color: var(--wi-on-primary);
+}
+
+/* ------------------------------------------------------------------ */
+/* Core form fields */
+
+:is(.wi-page .page, .popup .dokuwiki) :where(
+    input[type="text"], input[type="password"], input[type="email"], input[type="search"],
+    input[type="number"], input[type="url"], input[type="tel"], input[type="date"], input:not([type]),
+    select, textarea
+):where(:not(.form-control, .form-select)) {
+    max-width: 100%;
+    min-height: 2.25rem;
+    padding: .375rem .625rem;
+    border: 1px solid var(--wi-border-strong);
+    border-radius: var(--wi-radius-sm);
+    background-color: var(--wi-surface);
+    color: var(--wi-heading);
+    font: inherit;
+    font-size: .875rem;
+    line-height: 1.4;
+    vertical-align: middle;
+    transition: border-color .15s, box-shadow .15s;
+}
+
+:is(.wi-page .page, .popup .dokuwiki) :where(input, select, textarea):where(:not(.form-control, .form-select, [type="checkbox"], [type="radio"])):focus {
+    border-color: var(--wi-primary);
+    outline: 0;
+    box-shadow: 0 0 0 .1875rem var(--wi-primary-subtle);
+}
+
+/*
+ * WebKit (Safari) does not draw box-shadow on a native select (appearance: auto), so keyboard focus
+ * would only change the color of a 1 px border: additional outline
+ */
+:is(.wi-page .page, .popup .dokuwiki) select:where(:not(.form-select)):focus-visible {
+    outline: 2px solid var(--wi-primary);
+    outline-offset: 1px;
+}
+
+:is(.wi-page .page, .popup .dokuwiki) :where(input, select, textarea):disabled {
+    background-color: var(--wi-surface-alt);
+    color: var(--wi-text-muted);
+}
+
+:is(.wi-page .page, .popup .dokuwiki) :where(input[type="checkbox"], input[type="radio"]) {
+    width: 1rem;
+    height: 1rem;
+    margin: 0 .25rem 0 0;
+    accent-color: var(--wi-primary);
+    vertical-align: -.15em;
+}
+
+:is(.wi-page .page, .popup .dokuwiki) select {
+    padding-right: 1.75rem;
+}
+
+/* file field (user import, extension installation, media upload) */
+:is(.wi-page .page, .popup .dokuwiki) :where(input[type="file"]) {
+    max-width: 100%;
+    color: var(--wi-text-muted);
+    font: inherit;
+    font-size: .875rem;
+}
+
+:is(.wi-page .page, .popup .dokuwiki) :where(input[type="file"])::file-selector-button {
+    min-height: 2.25rem;
+    margin-right: .625rem;
+    padding: .375rem .875rem;
+    border: 1px solid var(--wi-border-strong);
+    border-radius: var(--wi-radius-sm);
+    background: var(--wi-surface);
+    color: var(--wi-heading);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+:is(.wi-page .page, .popup .dokuwiki) :where(input[type="file"]):hover::file-selector-button {
+    border-color: var(--wi-primary);
+    background: var(--wi-primary-subtle);
+    color: var(--wi-primary-hover);
+}
+
+:is(.wi-page .page, .popup .dokuwiki) :where(input[type="file"]):focus-visible {
+    outline: 2px solid var(--wi-primary);
+    outline-offset: 2px;
+}
+
+:is(.wi-page .page, .popup .dokuwiki) :where(button:not(.toolbutton, .pickerbutton, .code-copy-btn, .wi-section-toggle, .accordion-button, .nav-link, .ui-button, [class*="btn"]:not([class*="btn_"]), .secedit *), input[type="submit"], input[type="button"], input[type="reset"])
++ :where(button:not(.toolbutton, .pickerbutton, .code-copy-btn, .wi-section-toggle, .accordion-button, .nav-link, .ui-button, [class*="btn"]:not([class*="btn_"]), .secedit *), input[type="submit"], input[type="button"], input[type="reset"]) {
+    margin-left: .5rem; /* buttons side by side in core forms (e.g. edit conflict) */
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :is(.wi-page .page, .popup .dokuwiki) :where(button, input, select, textarea) {
+        transition: none;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Editor (?do=edit) */
+
+.dokuwiki div.editBox {
+    margin-top: 1rem;
+}
+
+/* toolbar and draft status above the text field, as its header */
+.dokuwiki div.editBox div.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .375rem .75rem;
+    margin: 0;
+    padding: .375rem;
+    border: 1px solid var(--wi-border-strong);
+    border-bottom: 0;
+    border-radius: var(--wi-radius) var(--wi-radius) 0 0;
+    background: var(--wi-surface-alt);
+}
+
+/* the group class adds clearfix pseudo-elements, which would take up space in a flex layout */
+.dokuwiki div.editBox div.toolbar::before,
+.dokuwiki div.editBox div.toolbar::after {
+    display: none;
+}
+
+#tool__bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+    float: none;
+}
+
+/* without JS the toolbar is empty (buttons are added by lib/scripts/toolbar.js) */
+.dokuwiki div.editBox div.toolbar:not(:has(button)) {
+    display: none;
+}
+
+/* draft status (core: between the toolbar and the form) as the bottom part of the toolbar */
+#draft__status {
+    margin: 0;
+    padding: 0 .625rem .375rem;
+    border: 1px solid var(--wi-border-strong);
+    border-top: 0;
+    border-bottom: 0;
+    float: none;
+    background: var(--wi-surface-alt);
+    color: var(--wi-text-muted);
+    font-size: .75rem;
+    text-align: right;
+}
+
+#draft__status:empty {
+    display: none;
+}
+
+[dir=rtl] #draft__status {
+    text-align: left;
+}
+
+.dokuwiki button.toolbutton,
+.dokuwiki button.pickerbutton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    height: 2rem;
+    padding: 0 .375rem;
+    border: 1px solid var(--wi-border);
+    border-radius: var(--wi-radius-xs);
+    background: var(--wi-tool-bg); /* light in the dark theme as well: the PNG icons of the core are dark */
+    color: var(--wi-tool-color);
+    font-size: .875rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.dokuwiki button.toolbutton:hover,
+.dokuwiki button.pickerbutton:hover,
+.dokuwiki button.toolbutton[aria-expanded="true"] {
+    border-color: var(--wi-primary);
+    background: var(--wi-tool-hover-bg);
+}
+
+.dokuwiki button.toolbutton:focus-visible,
+.dokuwiki button.pickerbutton:focus-visible {
+    position: relative;
+    z-index: 1;
+    outline: 2px solid var(--wi-primary);
+    outline-offset: 1px;
+}
+
+.dokuwiki button.toolbutton img,
+.dokuwiki button.pickerbutton img {
+    display: block;
+}
+
+/* heading, smiley and special character pickers (lib/scripts/toolbar.js) */
+.dokuwiki div.picker {
+    z-index: 1050;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+    width: 20rem;
+    max-width: ~"calc(100vw - 2rem)";
+    padding: .5rem;
+    border: 1px solid var(--wi-border);
+    border-radius: var(--wi-radius);
+    background: var(--wi-surface);
+    box-shadow: 0 .5rem 1.5rem ~"rgba(var(--wi-shadow-rgb), .14)";
+}
+
+.dokuwiki div.picker[hidden] {
+    display: none;
+}
+
+.dokuwiki div.picker.pk_hl {
+    width: auto;
+}
+
+.dokuwiki div.picker button.pickerbutton,
+.dokuwiki div.picker button.toolbutton {
+    border-color: transparent;
+}
+
+/* text field: monospaced font, like code */
+.dokuwiki textarea.edit,
+#wiki__text {
+    display: block;
+    width: 100%;
+    min-height: 12rem;
+    margin: 0 0 .75rem;
+    padding: .75rem 1rem;
+    border: 1px solid var(--wi-border-strong);
+    border-radius: var(--wi-radius);
+    background: var(--wi-surface);
+    color: var(--wi-heading);
+    font-family: var(--wi-font-mono);
+    font-size: .8125rem;
+    line-height: 1.6;
+    resize: vertical;
+}
+
+.dokuwiki div.editBox:has(div.toolbar button) textarea.edit {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+}
+
+.dokuwiki textarea.edit:focus {
+    border-color: var(--wi-primary);
+    outline: 0;
+    box-shadow: 0 0 0 .1875rem var(--wi-primary-subtle);
+}
+
+.dokuwiki textarea.edit[readonly] {
+    background: var(--wi-surface-alt);
+}
+
+/* buttons, edit summary and field size below the editor */
+.dokuwiki div.editBar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 1.25rem;
+    margin-bottom: .75rem;
+}
+
+.dokuwiki .editBar .editButtons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin: 0;
+}
+
+.dokuwiki .editBar .editButtons > *,
+.dokuwiki #size__ctl > * {
+    margin: 0;
+}
+
+.dokuwiki .editBar .summary {
+    display: flex;
+    flex: 1 1 18rem;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1rem;
+    font-size: .875rem;
+}
+
+.dokuwiki .editBar .summary label {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    white-space: nowrap;
+}
+
+.dokuwiki .editBar .summary label:first-child {
+    flex: 1 1 16rem;
+}
+
+.dokuwiki .editBar .summary input.edit {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+}
+
+.dokuwiki .editBar .summary input.missing {
+    border-color: var(--wi-danger);
+    background-color: var(--wi-danger-bg);
+}
+
+#size__ctl {
+    display: flex;
+    order: 3;
+    gap: .25rem;
+    margin-left: auto;
+    float: none;
+}
+
+[dir=rtl] #size__ctl {
+    margin-right: auto;
+    margin-left: 0;
+}
+
+.dokuwiki #size__ctl button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    min-height: 2rem;
+    padding: 0;
+    border-color: var(--wi-border);
+}
+
+.dokuwiki .editBox .license {
+    clear: both;
+    color: var(--wi-text-muted);
+    font-size: .8125rem;
+}
+
+/* "Link Wizard" window (jQuery UI dialog, lib/scripts/linkwiz.js) */
+#link__wiz {
+    width: ~"min(30rem, calc(100vw - 2rem))" !important; /* the script sets the width in the style */
+    padding: 0;
+    border: 1px solid var(--wi-border);
+    border-radius: var(--wi-radius-md);
+    background: var(--wi-surface);
+    box-shadow: 0 .75rem 2rem ~"rgba(var(--wi-shadow-rgb), .18)";
+    color: var(--wi-text);
+    font-family: var(--wi-font-body);
+    font-size: .875rem;
+}
+
+#link__wiz .ui-dialog-titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: .625rem .75rem .625rem 1rem;
+    border: 0;
+    border-bottom: 1px solid var(--wi-border);
+    border-radius: var(--wi-radius-md) var(--wi-radius-md) 0 0;
+    background: var(--wi-surface-alt);
+    color: var(--wi-heading);
+    font-family: var(--wi-font-heading);
+    font-weight: 700;
+}
+
+#link__wiz .ui-dialog-titlebar-close {
+    position: relative; /* in the flow of the bar (flex), and the jQuery UI icon (absolute) is positioned relative to the button */
+    top: auto;
+    right: auto;
+    width: 2rem;
+    height: 2rem;
+    margin: 0;
+    border: 0;
+    border-radius: var(--wi-radius-xs);
+    background: transparent;
+}
+
+#link__wiz .ui-dialog-titlebar-close:hover {
+    background: var(--wi-border);
+}
+
+#link__wiz .ui-dialog-content {
+    padding: .75rem 1rem 1rem;
+}
+
+#link__wiz_entry {
+    width: 100%;
+    margin-top: .25rem;
+}
+
+#link__wiz_result {
+    max-height: 16rem;
+    margin-top: .5rem;
+    overflow: auto;
+    border: 1px solid var(--wi-border);
+    border-radius: var(--wi-radius-sm);
+}
+
+#link__wiz_result:empty {
+    display: none;
+}
+
+#link__wiz_result div {
+    padding: .25rem .5rem;
+    border-bottom: 1px solid var(--wi-border-soft);
+}
+
+#link__wiz_result div.selected {
+    background: var(--wi-primary-subtle);
+}
+
+#link__wiz_result div a {
+    font-weight: 600;
+}
+
+#link__wiz_result div span {
+    display: block;
+    color: var(--wi-text-muted);
+    font-size: .75rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Preview (?do=preview) */
+
+.dokuwiki div.preview {
+    margin: 1rem 0 1.5rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px dashed var(--wi-border-strong);
+    border-radius: var(--wi-radius-md);
+    background: var(--wi-surface);
+}
+
+.dokuwiki div.preview::after {
+    display: block;
+    clear: both;
+    content: "";
+}
+
+/* ------------------------------------------------------------------ */
+/* Diff (?do=diff) and edit conflict (?do=conflict) */
+
+.dokuwiki .diffoptions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1rem;
+    margin-bottom: 1rem;
+    font-size: .875rem;
+}
+
+.dokuwiki .diffoptions p {
+    margin: 0 0 0 auto;
+}
+
+.dokuwiki label.quickselect {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.dokuwiki a.difflink::before {
+    margin-right: .25rem;
+    font-family: bootstrap-icons;
+    content: "\f470"; /* bi-link-45deg */
+    vertical-align: -.1em;
+}
+
+.dokuwiki table.diff {
+    width: 100%;
+    border: 1px solid var(--wi-border);
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: var(--wi-radius-md);
+    overflow: hidden;
+    background: var(--wi-surface);
+    font-size: .8125rem;
+}
+
+.dokuwiki table.diff th,
+.dokuwiki table.diff td {
+    padding: .25rem .5rem;
+    border: 0;
+    vertical-align: top;
+    color: var(--wi-text);
+}
+
+/* column header: revision, date, author */
+.dokuwiki table.diff th {
+    padding: .625rem .75rem;
+    border-bottom: 1px solid var(--wi-border);
+    background: var(--wi-surface-subtle);
+    font-family: var(--wi-font-body);
+    font-size: .8125rem;
+    font-weight: 400;
+    text-align: left;
+}
+
+.dokuwiki table.diff_sidebyside th {
+    width: 50%;
+}
+
+.dokuwiki table.diff th a {
+    font-weight: 600;
+}
+
+.dokuwiki table.diff th .sum {
+    font-weight: 600;
+}
+
+.dokuwiki table.diff th .user {
+    color: var(--wi-text-muted);
+    font-size: .75rem;
+}
+
+.dokuwiki table.diff th.minor {
+    color: var(--wi-text-muted);
+}
+
+/* row content: monospaced font, long lines wrap so that the table fits into the card */
+.dokuwiki table.diff td {
+    font-family: var(--wi-font-mono);
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.dokuwiki table.diff td.diff-lineheader {
+    width: 1.5rem;
+    padding-right: .25rem;
+    padding-left: .25rem;
+    color: var(--wi-text-muted);
+    text-align: center;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* "Line 124:" */
+.dokuwiki table.diff td.diff-blockheader {
+    padding-top: .375rem;
+    padding-bottom: .375rem;
+    border-top: 1px solid var(--wi-border);
+    background: var(--wi-surface-alt);
+    color: var(--wi-text-muted);
+    font-family: var(--wi-font-body);
+    font-size: .75rem;
+    font-weight: 600;
+}
+
+.dokuwiki table.diff td.diff-context {
+    background: var(--wi-surface);
+}
+
+.dokuwiki table.diff td.diff-addedline,
+.dokuwiki table.diff td.diff-addedline + td.diff-lineheader,
+.dokuwiki table.diff td.diff-lineheader:has(+ td.diff-addedline) {
+    background: var(--wi-success-bg);
+}
+
+.dokuwiki table.diff td.diff-deletedline,
+.dokuwiki table.diff td.diff-lineheader:has(+ td.diff-deletedline) {
+    background: var(--wi-danger-bg);
+}
+
+.dokuwiki table.diff td.diff-lineheader:has(+ td.diff-addedline) {
+    color: var(--wi-success-text);
+}
+
+.dokuwiki table.diff td.diff-lineheader:has(+ td.diff-deletedline) {
+    color: var(--wi-danger-text);
+}
+
+/* changed parts of a line */
+.dokuwiki table.diff td.diff-addedline strong,
+.dokuwiki table.diff td.diff-addedline ins,
+.dokuwiki table.diff ins {
+    border-radius: 3px;
+    background: var(--wi-success-border);
+    color: var(--wi-success-text);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.dokuwiki table.diff td.diff-deletedline strong,
+.dokuwiki table.diff td.diff-deletedline del,
+.dokuwiki table.diff del {
+    border-radius: 3px;
+    background: var(--wi-danger-border);
+    color: var(--wi-danger-text);
+    font-weight: 600;
+}
+
+/* navigation between revisions above the diff */
+.dokuwiki table.diff td.diffnav {
+    padding: .5rem .75rem;
+    border-bottom: 1px solid var(--wi-border);
+    background: var(--wi-surface-subtle);
+    font-family: var(--wi-font-body);
+    white-space: normal;
+}
+
+.dokuwiki table.diff td.diffnav form {
+    display: inline;
+}
+
+.dokuwiki .diffnav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    height: 2rem;
+    margin-right: .25rem;
+    border: 1px solid var(--wi-border-strong);
+    border-radius: var(--wi-radius-xs);
+    background: var(--wi-surface);
+    color: var(--wi-heading);
+    text-decoration: none;
+    vertical-align: middle;
+}
+
+.dokuwiki .diffnav a:hover {
+    border-color: var(--wi-primary);
+    background: var(--wi-primary-subtle);
+    color: var(--wi-primary);
+}
+
+.dokuwiki .diffnav a span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.dokuwiki .diffnav a::before {
+    font-family: bootstrap-icons;
+    font-size: .875rem;
+    line-height: 1;
+}
+
+.dokuwiki .diffnav a.diffprevrev::before {
+    content: "\f284"; /* bi-chevron-left */
+}
+
+.dokuwiki .diffnav a.diffnextrev::before,
+.dokuwiki .diffnav a.difflastrev::before {
+    content: "\f285"; /* bi-chevron-right */
+}
+
+.dokuwiki .diffnav a.diffbothprevrev::before {
+    content: "\f27f"; /* bi-chevron-double-left */
+}
+
+.dokuwiki .diffnav a.diffbothnextrev::before {
+    content: "\f280"; /* bi-chevron-double-right */
+}
+
+.dokuwiki .diffnav select {
+    width: 100%; /* long revision descriptions do not widen the table */
+    min-width: 0;
+    margin-top: .375rem;
+}
+
+.dokuwiki .diffnav select option[selected] {
+    font-weight: 600;
+}
+
+/* edit conflict: the core inserts four <br> between the buttons and the diff */
+.mode_conflict .page > br {
+    display: none;
+}
+
+.mode_conflict .page > form {
+    display: block;
+    margin-bottom: 1.25rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* History (?do=revisions) and recent changes (?do=recent) */
+
+.dokuwiki form.changes {
+    display: block;
+}
+
+.dokuwiki form.changes ul {
+    margin: 0 0 1rem;
+    padding: 0;
+    border: 1px solid var(--wi-border);
+    border-radius: var(--wi-radius-md);
+    background: var(--wi-surface);
+    list-style: none;
+    overflow: hidden;
+    font-size: .875rem;
+}
+
+.dokuwiki form.changes ul li {
+    margin: 0;
+    padding: .5rem .875rem;
+    border-top: 1px solid var(--wi-border-soft);
+}
+
+.dokuwiki form.changes ul li:first-child {
+    border-top: 0;
+}
+
+.dokuwiki form.changes ul li:hover {
+    background: var(--wi-surface-subtle);
+}
+
+.dokuwiki form.changes ul li.minor {
+    opacity: 1;
+    color: var(--wi-text-muted);
+}
+
+.dokuwiki form.changes ul li.minor a.wikilink1 {
+    font-weight: 400;
+}
+
+.dokuwiki form.changes li div.li {
+    line-height: 1.6;
+}
+
+.dokuwiki form.changes li img.icon,
+.dokuwiki form.changes li a.diff_link img,
+.dokuwiki form.changes li a.revisions_link img,
+.dokuwiki form.changes li img[src*="blank.gif"] {
+    vertical-align: -.05em;
+}
+
+.dokuwiki form.changes li span.date {
+    color: var(--wi-text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.dokuwiki form.changes li a.wikilink1,
+.dokuwiki form.changes li a.wikilink2 {
+    font-weight: 600;
+}
+
+.dokuwiki form.changes li span.sum {
+    font-weight: 400;
+}
+
+.dokuwiki form.changes li span.user {
+    color: var(--wi-text-muted);
+    font-size: .8125rem;
+}
+
+.dokuwiki form.changes li .sizechange {
+    display: inline-block;
+    padding: .0625rem .375rem;
+    border-radius: var(--wi-radius-xs);
+    background: var(--wi-surface-alt);
+    color: var(--wi-text-neu);
+    font-size: .75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.dokuwiki form.changes li .sizechange.positive {
+    background: var(--wi-success-bg);
+    color: var(--wi-success-text);
+}
+
+.dokuwiki form.changes li .sizechange.negative {
+    background: var(--wi-danger-bg);
+    color: var(--wi-danger-text);
+}
+
+/* filter in recent changes (pages / media / both) */
+.dokuwiki .changeType {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1rem;
+    margin-bottom: .75rem;
+    font-size: .875rem;
+}
+
+/* "Show differences between selected revisions" and pagination */
+.dokuwiki form.changes > .no > button,
+.dokuwiki form.changes .no > button {
+    margin-bottom: 1rem;
+}
+
+.dokuwiki div.pagenav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .5rem;
+    margin: 1.5rem 0 .5rem;
+}
+
+.dokuwiki div.pagenav-prev,
+.dokuwiki div.pagenav-next {
+    display: block;
+    margin: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Login and other account forms (?do=login, register, resendpwd, profile) */
+/* The form is a narrow centered card: labels above fields, full-width fields, main button at the bottom. */
+
+:is(#dw__login, #dw__register, #dw__resendpwd, #dw__profiledit, #dw__profiledelete) {
+    display: block;
+    max-width: 26rem;
+    margin: 1.5rem auto 0;
+}
+
+:is(#dw__login, #dw__register, #dw__resendpwd, #dw__profiledit, #dw__profiledelete) fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: .875rem;
+    margin: 0;
+    padding: 1.5rem;
+    border: 1px solid var(--wi-border);
+    border-radius: var(--wi-radius-lg);
+    background: var(--wi-surface-subtle);
+    text-align: left;
+}
+
+:is(#dw__login, #dw__register, #dw__resendpwd, #dw__profiledit, #dw__profiledelete) legend {
+    float: left; /* as in Bootstrap: the legend is inside the card, not on its border */
+    width: 100%;
+    margin: 0 0 .25rem;
+    padding: 0;
+    color: var(--wi-heading);
+    font-family: var(--wi-font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+/* the core separates fields with <br> */
+:is(#dw__login, #dw__register, #dw__resendpwd, #dw__profiledit, #dw__profiledelete) fieldset > br {
+    display: none;
+}
+
+.dokuwiki :is(#dw__login, #dw__register, #dw__resendpwd, #dw__profiledit, #dw__profiledelete) label.block {
+    display: flex;
+    flex-direction: column;
+    gap: .375rem;
+    margin: 0;
+    color: var(--wi-heading);
+    font-size: .875rem;
+    font-weight: 600;
+    text-align: left;
+}
+
+.dokuwiki :is(#dw__login, #dw__register, #dw__resendpwd, #dw__profiledit, #dw__profiledelete) label.block input.edit {
+    width: 100%;
+    min-height: 2.75rem; /* comfortable touch target */
+    font-size: .9375rem;
+    font-weight: 400;
+}
+
+#dw__login label[for="remember__me"] {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+    margin: 0;
+    font-size: .875rem;
+}
+
+:is(#dw__login, #dw__register, #dw__resendpwd, #dw__profiledit, #dw__profiledelete) fieldset > button[type="submit"] {
+    align-self: stretch;
+    min-height: 2.75rem;
+    margin: .25rem 0 0;
+    font-size: .9375rem;
+}
+
+/* "Forgotten your password?" and "You do not have an account yet?" below the form */
+.mode_login .page > p,
+.mode_login .page .level1 + p {
+    text-align: center;
+}
+
+/* captcha (captcha plugin, image mode): description, image and field one below the other */
+.dokuwiki fieldset .plugin__captcha_wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: .5rem;
+    margin: 0;
+    padding: .875rem;
+    border: 1px solid var(--wi-border);
+    border-radius: var(--wi-radius);
+    background: var(--wi-surface);
+    font-size: .8125rem;
+}
+
+.dokuwiki .plugin__captcha_wrapper img {
+    display: block;
+    max-width: 100%;
+    height: auto; /* the image may be wide: it shrinks on phones */
+    margin: 0;
+    border: 1px solid var(--wi-border);
+    border-radius: var(--wi-radius-xs);
+}
+
+.dokuwiki .plugin__captcha_wrapper input.edit {
+    width: 100%;
+    min-height: 2.75rem;
+    font-family: var(--wi-font-mono);
+    font-size: 1rem;
+    letter-spacing: .1em;
+}
+
+.dokuwiki .plugin__captcha_wrapper .audiolink {
+    align-self: flex-start;
+    width: 2.25rem;
+    margin: 0;
+    border-radius: var(--wi-radius-xs);
+}
+
+/* honeypot field for bots: hidden, as in style.less of the plugin */
+.dokuwiki .plugin__captcha_wrapper .no {
+    display: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Search (?do=search) */
+
+.dokuwiki form.search-results-form {
+    display: block;
+}
+
+.dokuwiki .search-results-form fieldset.search-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    width: 100%;
+    margin: 1rem 0 1.5rem;
+    padding: 0;
+    border: 0;
+}
+
+.dokuwiki .search-results-form fieldset.search-form input[name="q"] {
+    flex: 1 1 16rem;
+    order: 1;
+    width: auto;
+    min-height: 2.5rem;
+    font-size: .9375rem;
+}
+
+.dokuwiki .search-results-form fieldset.search-form button[type="submit"] {
+    order: 2;
+    min-height: 2.5rem;
+    margin: 0;
+    border-color: var(--wi-primary);
+    background: var(--wi-primary);
+    color: var(--wi-on-primary);
+}
+
+.dokuwiki .search-results-form fieldset.search-form button[type="submit"]:hover {
+    border-color: var(--wi-primary-hover);
+    background: var(--wi-primary-hover);
+}
+
+/* "Toggle search tools" */
+.dokuwiki .search-results-form fieldset.search-form button.toggleAssistant {
+    order: 3;
+    min-height: 2.5rem;
+    margin: 0;
+    float: none;
+    font-weight: 500;
+}
+
+.dokuwiki .search-results-form button.toggleAssistant::before {
+    font-family: bootstrap-icons;
+    content: "\f56b"; /* bi-sliders */
+}
+
+.dokuwiki .search-results-form button.toggleAssistant[aria-expanded="true"] {
+    border-color: var(--wi-primary);
+    background: var(--wi-primary-subtle);
+    color: var(--wi-primary-hover);
+}
+
+/* tools: matching, namespace, date, sorting (lib/scripts/search.js) */
+.dokuwiki .search-results-form .advancedOptions {
+    display: flex;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    order: 4;
+    gap: .5rem;
+    padding: .25rem 0 0;
+}
+
+.dokuwiki .search-results-form .advancedOptions > div {
+    position: relative;
+    margin: 0;
+}
+
+.dokuwiki .search-results-form .advancedOptions div.toggle div.current {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+    max-width: 14rem;
+    min-height: 2.25rem;
+    padding: .375rem .75rem;
+    overflow: hidden;
+    border: 1px solid var(--wi-border-strong);
+    border-radius: var(--wi-radius-pill);
+    background: var(--wi-surface);
+    color: var(--wi-heading);
+    font-size: .8125rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.dokuwiki .search-results-form .advancedOptions div.toggle div.current::after {
+    font-family: bootstrap-icons;
+    font-size: .625rem;
+    content: "\f282"; /* bi-chevron-down */
+}
+
+.dokuwiki .search-results-form .advancedOptions div.toggle div.changed {
+    border-color: var(--wi-primary);
+    background: var(--wi-primary-subtle);
+    color: var(--wi-primary-hover);
+    font-weight: 600;
+}
+
+.dokuwiki .search-results-form .advancedOptions div.toggle ul {
+    position: absolute;
+    z-index: 100;
+    top: ~"calc(100% + .25rem)";
+    left: 0;
+    display: none;
+    min-width: 12rem;
+    max-width: 18rem;
+    max-height: 50vh;
+    margin: 0;
+    padding: .375rem;
+    overflow: auto;
+    border: 1px solid var(--wi-border);
+    border-radius: var(--wi-radius);
+    background: var(--wi-surface);
+    box-shadow: 0 .5rem 1.5rem ~"rgba(var(--wi-shadow-rgb), .14)";
+    list-style: none;
+    font-size: .875rem;
+}
+
+.dokuwiki .search-results-form .advancedOptions div.toggle.open ul {
+    display: block;
+}
+
+.dokuwiki .search-results-form .advancedOptions div.toggle.open div.current::after {
+    transform: rotate(180deg);
+}
+
+.dokuwiki .search-results-form .advancedOptions div.toggle li {
+    margin: 0;
+    padding: .375rem .625rem;
+    border-radius: var(--wi-radius-xs);
+}
+
+.dokuwiki .search-results-form .advancedOptions div.toggle li:has(a) {
+    padding: 0;
+}
+
+.dokuwiki .search-results-form .advancedOptions div.toggle li a {
+    display: block;
+    padding: .375rem .625rem;
+    border-radius: var(--wi-radius-xs);
+    color: var(--wi-text);
+    text-decoration: none;
+}
+
+.dokuwiki .search-results-form .advancedOptions div.toggle li a:hover {
+    background: var(--wi-primary-subtle);
+    color: var(--wi-primary-hover);
+}
+
+.dokuwiki .search-results-form .advancedOptions div.toggle li.active {
+    background: var(--wi-surface-alt);
+    color: var(--wi-heading);
+    font-weight: 600;
+}
+
+/* highlighted words in the results and on a page opened from them (?s[]=…) */
+.dokuwiki .search_hit {
+    padding: 0 .125em;
+    border-radius: 3px;
+    background: var(--wi-accent-subtle);
+    color: var(--wi-accent-text);
+}
+
+/* "Nothing was found" */
+.dokuwiki div.nothing {
+    margin: 1rem 0;
+    padding: 1.25rem;
+    border: 1px dashed var(--wi-border-strong);
+    border-radius: var(--wi-radius-md);
+    color: var(--wi-text-muted);
+    text-align: center;
+}
+
+/* "Matching pagenames": page titles in columns */
+.dokuwiki div.search_quickresult {
+    margin: 0 0 1.5rem;
+}
+
+.dokuwiki div.search_quickresult ul {
+    columns: 16rem auto;
+    column-gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: .875rem;
+}
+
+.dokuwiki div.search_quickresult ul li {
+    margin: 0;
+    padding: .1875rem 0;
+    break-inside: avoid;
+}
+
+.dokuwiki div.search_quickresult ul li::before {
+    margin-right: .375rem;
+    color: var(--wi-text-muted);
+    font-family: bootstrap-icons;
+    font-size: .75rem;
+    content: "\f38b"; /* bi-file-earmark-text */
+}
+
+/* full-text results: title, namespace, hits and date, excerpt */
+.dokuwiki dl.search_results {
+    margin: 0;
+}
+
+.dokuwiki dl.search_results dt {
+    margin: 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--wi-border-soft);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.dokuwiki dl.search_results dt:first-child {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.dokuwiki dl.search_results dt a + a {
+    margin-left: .375rem;
+    color: var(--wi-text-muted);
+    font-size: .8125rem;
+    font-weight: 400;
+}
+
+.dokuwiki dl.search_results dd {
+    margin: 0;
+}
+
+.dokuwiki dl.search_results dd.meta {
+    margin: .125rem 0 .375rem;
+    color: var(--wi-text-muted);
+    font-size: .75rem;
+}
+
+.dokuwiki dl.search_results dd.snippet {
+    margin-bottom: 1rem;
+    color: var(--wi-text-neu);
+    font-size: .8125rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.dokuwiki dl.search_results dd.snippet .search_sep {
+    color: var(--wi-text-muted);
+}
+
+/* ------------------------------------------------------------------ */
+/* Index (?do=index): namespace tree (lib/scripts/index.js expands the branches) */
+
+.dokuwiki #index__tree {
+    margin-top: 1rem;
+}
+
+.dokuwiki #index__tree ul.idx {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.dokuwiki #index__tree ul.idx ul.idx {
+    margin: .125rem 0 .25rem .625rem;
+    padding-left: .875rem;
+    border-left: 1px solid var(--wi-border);
+}
+
+[dir=rtl] .dokuwiki #index__tree ul.idx ul.idx {
+    margin: .125rem .625rem .25rem 0;
+    padding-right: .875rem;
+    padding-left: 0;
+    border-right: 1px solid var(--wi-border);
+    border-left: 0;
+}
+
+.dokuwiki #index__tree li {
+    margin: 0;
+}
+
+.dokuwiki #index__tree div.li {
+    display: flex;
+    align-items: baseline;
+    gap: .5rem;
+    padding: .1875rem 0;
+}
+
+.dokuwiki #index__tree div.li::before {
+    flex: none;
+    width: 1rem;
+    color: var(--wi-text-muted);
+    font-family: bootstrap-icons;
+    font-size: .875rem;
+    content: "\f38b"; /* bi-file-earmark-text: page */
+}
+
+.dokuwiki #index__tree li.closed > div.li::before {
+    color: var(--wi-primary);
+    content: "\f3d9"; /* bi-folder2 */
+}
+
+.dokuwiki #index__tree li.open > div.li::before {
+    color: var(--wi-primary);
+    content: "\f3d8"; /* bi-folder2-open */
+}
+
+.dokuwiki #index__tree a.idx_dir {
+    text-decoration: none;
+}
+
+.dokuwiki #index__tree a.idx_dir strong {
+    font-weight: 600;
+}
+
+.dokuwiki #index__tree a.idx_dir:hover strong {
+    text-decoration: underline;
+}
+
+/* ------------------------------------------------------------------ */
+/* Admin pages: Administration page, tabs, extension manager, */
+/* configuration, ACL, user manager */
+/*
+ * Plugins have their own styles (lib/plugins/<name>/style.css, extension/style.less); template stylesheets are loaded
+ * after them (lib/exe/css.php), so with equal specificity the template wins. Plugin rules with !important
+ * (config: protected options, usermanager: disabled buttons) are overridden with !important as well.
+ */
+
+/* Administration page (do=admin): list of tasks as tiles with an icon */
+.dokuwiki .ui-admin :is(ul.admin_tasks, ul.admin_plugins) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: .75rem;
+    margin: 1rem 0 1.25rem;
+    padding: 0;
+    list-style: none;
+}
+
+.dokuwiki .ui-admin :is(ul.admin_tasks, ul.admin_plugins) li {
+    margin: 0;
+}
+
+.dokuwiki .ui-admin :is(ul.admin_tasks, ul.admin_plugins) a {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    height: 100%;
+    padding: .75rem 1rem;
+    border: 1px solid var(--wi-border);
+    border-radius: var(--wi-radius-md);
+    background: var(--wi-surface);
+    color: var(--wi-heading);
+    font-weight: 600;
+    line-height: 1.35;
+    text-decoration: none;
+    transition: border-color .15s, background-color .15s;
+}
+
+.dokuwiki .ui-admin :is(ul.admin_tasks, ul.admin_plugins) a:hover {
+    border-color: var(--wi-primary);
+    background: var(--wi-primary-subtle);
+    color: var(--wi-primary-hover);
+}
+
+.dokuwiki .ui-admin :is(ul.admin_tasks, ul.admin_plugins) a:focus-visible {
+    outline: 2px solid var(--wi-primary);
+    outline-offset: 2px;
+}
+
+.dokuwiki .ui-admin :is(ul.admin_tasks, ul.admin_plugins) span.icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--wi-radius-sm);
+    background: var(--wi-primary-subtle);
+    color: var(--wi-primary);
+}
+
+.dokuwiki .ui-admin :is(ul.admin_tasks, ul.admin_plugins) a:hover span.icon {
+    background: var(--wi-surface);
+}
+
+.dokuwiki .ui-admin :is(ul.admin_tasks, ul.admin_plugins) span.icon svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: currentColor;
+}
+
+.dokuwiki .ui-admin #admin__version {
+    margin: 1.25rem 0 2rem;
+    color: var(--wi-text-muted);
+    font-size: .8125rem;
+    line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dokuwiki .ui-admin :is(ul.admin_tasks, ul.admin_plugins) a {
+        transition: none;
+    }
+}
+
+/*
+ * Core tabs (ul.tabs from html_tabs() and plugins): extension manager, media manager.
+ * The active tab is li.active > a or li > strong (core).
+ */
+.dokuwiki ul.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    border-bottom: 1px solid var(--wi-border);
+    list-style: none;
+}
+
+.dokuwiki ul.tabs li {
+    margin: 0;
+}
+
+.dokuwiki ul.tabs li :is(a, strong) {
+    display: block;
+    margin-bottom: -1px;
+    padding: .5rem .875rem;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: none;
+    color: var(--wi-text-muted);
+    font-size: .875rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.dokuwiki ul.tabs li a:hover {
+    border-bottom-color: var(--wi-border-strong);
+    color: var(--wi-primary);
+}
+
+/* specificity of the extension plugin rule (#extension__manager ul.tabs li.active a), which adds a background */
+#extension__manager ul.tabs li.active a,
+.dokuwiki ul.tabs li.active a,
+.dokuwiki ul.tabs li strong {
+    border-bottom-color: var(--wi-primary);
+    background: none;
+    color: var(--wi-primary);
+}
+
+/* extension manager */
+#extension__manager .panelHeader {
+    margin: 0 0 1rem;
+    padding: .875rem 1rem;
+    border: 1px solid var(--wi-border);
+    border-radius: var(--wi-radius-md);
+    background: var(--wi-surface-subtle);
+}
+
+#extension__manager .panelHeader > :last-child {
+    margin-bottom: 0;
+}
+
+#extension__list section.extension {
+    padding: .5rem 0;
+    border-bottom-color: var(--wi-border-soft);
+}
+
+#extension__list section.extension > .screenshot img.shot {
+    border-color: var(--wi-border);
+    border-radius: var(--wi-radius-xs);
+}
+
+/* thumbnail from dokuwiki.org that fails to load: the alternative text stays inside the frame */
+#extension__list section.extension > .screenshot a {
+    display: block;
+    overflow: hidden;
+}
+
+#extension__list section.extension > .screenshot .id {
+    border-radius: var(--wi-radius-xs) 0;
+    background: var(--wi-surface-alt);
+    color: var(--wi-text-soft); /* --wi-text-muted has 4.34:1 on this background */
+}
+
+#extension__list section.extension > .main > h2 {
+    font-family: var(--wi-font-body);
+}
+
+#extension__list section.extension > .main > h2 strong {
+    color: var(--wi-heading);
+    font-family: var(--wi-font-heading);
+    font-weight: 700;
+}
+
+#extension__list section.extension > .main > h2 .version {
+    color: var(--wi-text-muted);
+    font-size: .8125rem;
+}
+
+#extension__list section.extension > .main > h2 a.author img {
+    border-radius: 50%;
+    vertical-align: -.3em;
+}
+
+/* links below the description: plugin icons (bugs, donate) as background, like the core interwiki icons */
+#extension__list .linkbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+}
+
+#extension__list .linkbar :is(a.bugs, a.donate) {
+    padding-left: 1.4em;
+    background-repeat: no-repeat;
+    background-position: 0 center;
+    background-size: 1.1em;
+}
+
+[dir=rtl] #extension__list .linkbar :is(a.bugs, a.donate) {
+    padding-right: 1.4em;
+    padding-left: 0;
+    background-position: right center;
+}
+
+#extension__list .linkbar a.urlextern::after {
+    content: none; /* the plugin icon is enough */
+}
+
+#extension__list section.extension > .actions .available .version {
+    background: var(--wi-accent-subtle);
+    color: var(--wi-accent-text);
+}
+
+#extension__list section.extension > .notices li div.li span.icon svg {
+    fill: var(--wi-primary);
+}
+
+#extension__list section.extension > .notices li.error div.li span.icon svg {
+    fill: var(--wi-danger);
+}
+
+#extension__list section.extension > .notices :is(li.security, li.warning) div.li span.icon svg {
+    fill: var(--wi-accent);
+}
+
+#extension__list section.extension > .details details summary {
+    color: var(--wi-text-muted);
+}
+
+#extension__list section.extension > .details details dt {
+    color: var(--wi-text-neu);
+    font-weight: 600;
+}
+
+/* the gap of the .actions column separates the buttons */
+#extension__list section.extension > .actions button {
+    margin: 0;
+}
+
+/* uninstall button in the warning color */
+#extension__list button.uninstall:hover {
+    border-color: var(--wi-danger);
+    background: var(--wi-danger-bg);
+    color: var(--wi-danger-text);
+}
+
+#extension__manager form.search .no {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+}
+
+#extension__manager form.search label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+}
+
+#extension__manager form.search span {
+    font-weight: 600;
+}
+
+#extension__manager form.install {
+    width: auto;
+    max-width: 36rem;
+    text-align: left;
+}
+
+#extension__manager form.install .no {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .75rem;
+}
+
+#extension__manager form.install br {
+    display: none;
+}
+
+#extension__manager form.install label.block {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    width: 100%;
+}
+
+#extension__manager form.install label.block:has(input[type="checkbox"]) {
+    flex-direction: row;
+    align-items: center;
+}
+
+#extension__manager form.install input[type="url"] {
+    width: 100%;
+}
+
+@media (max-width: 767.98px) {
+    /* extension on phones: thumbnail and description side by side, buttons and details below */
+    #extension__list section.extension {
+        grid-template-columns: 4.5rem 1fr;
+        column-gap: .75rem;
+    }
+
+    #extension__list section.extension > .screenshot {
+        margin-bottom: 0;
+        padding-right: 0;
+    }
+
+    #extension__list section.extension > .main {
+        min-height: 0;
+        padding: .5rem 0;
+    }
+
+    #extension__list section.extension > .main > h2 {
+        flex-direction: column;
+        gap: .25rem;
+    }
+
+    #extension__list section.extension > .notices {
+        grid-column: ~"1 / -1"; /* LESS: would be a division without ~"" */
+        padding: 0;
+    }
+
+    #extension__list section.extension > .actions {
+        grid-column: ~"1 / -1";
+        grid-row: 3;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        padding: .5rem 0;
+    }
+
+    #extension__list section.extension > .actions .available {
+        flex-basis: 100%;
+        margin-bottom: 0;
+        text-align: left;
+    }
+
+    #extension__list section.extension > .details {
+        grid-column: ~"1 / -1";
+        grid-row: 4;
+    }
+
+    #extension__list section.extension > .details details summary {
+        float: none;
+        margin-top: 0;
+    }
+
+    #extension__list section.extension > .details details dl {
+        grid-template-columns: 1fr;
+    }
+
+    #extension__list section.extension > .details details dd {
+        grid-column: 1;
+        margin: 0 0 .375rem;
+    }
+
+    #extension__list section.extension > .details details dt {
+        grid-column: 1;
+    }
+}
+
+/* configuration manager */
+#config__manager fieldset {
+    margin: 0 0 1.5rem;
+    padding: 0 1rem 1rem;
+    border: 1px solid var(--wi-border);
+    border-radius: var(--wi-radius-md);
+    background: var(--wi-surface-subtle);
+    color: var(--wi-text);
+}
+
+#config__manager legend {
+    float: left; /* header inside the frame, not on its edge */
+    width: 100%;
+    margin: 0;
+    padding: .875rem 0 .625rem;
+    color: var(--wi-heading);
+    font-family: var(--wi-font-heading);
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+
+#config__manager fieldset > div.table {
+    clear: both;
+}
+
+#config__manager table.inline {
+    width: 100%;
+    margin: 0;
+}
+
+#config__manager td.label {
+    padding: .625rem 1rem;
+}
+
+#config__manager td.label span.outkey {
+    position: static;
+    display: block;
+    float: none;
+    margin: 0 0 .125rem;
+    padding: 0;
+    background: none;
+    color: var(--wi-text-muted);
+    font-family: var(--wi-font-mono);
+    font-size: .75rem;
+    overflow-wrap: anywhere;
+}
+
+#config__manager td.label span.outkey a {
+    color: inherit;
+    text-decoration: none;
+}
+
+#config__manager td.label span.outkey a:hover {
+    color: var(--wi-primary);
+    text-decoration: underline;
+}
+
+#config__manager td.label span.outkey a.urlextern::after {
+    content: none;
+}
+
+#config__manager td.label label {
+    color: var(--wi-heading);
+}
+
+#config__manager td.label img {
+    padding: 0 0 0 .5rem;
+}
+
+#config__manager fieldset td.value {
+    width: 50%;
+}
+
+#config__manager td :is(input.edit, textarea.edit, select.edit) {
+    width: 100%;
+    max-width: 30rem;
+}
+
+#config__manager td .input {
+    width: auto;
+    max-width: 30rem;
+}
+
+#config__manager td textarea.edit {
+    height: 5.5rem;
+    font-family: var(--wi-font-mono);
+    font-size: .8125rem;
+}
+
+#config__manager td textarea.edit:focus {
+    height: 11rem;
+}
+
+/* state colors as described by the plugin: white (changed), blue (default), red (protected) */
+/* field wrapper (div.input) without a background: only the field shows the state; specificity of the tr.default rule */
+#config__manager tr .input,
+#config__manager tr.default .input {
+    background-color: transparent;
+}
+
+#config__manager tr :is(input, textarea, select) {
+    background-color: var(--wi-surface);
+    color: var(--wi-heading);
+}
+
+#config__manager tr.default :is(input, textarea, select),
+#config__manager .selectiondefault {
+    background-color: var(--wi-primary-subtle);
+    color: var(--wi-heading);
+}
+
+#config__manager tr.protected :is(input, textarea, select),
+#config__manager tr.protected .selection {
+    border-color: var(--wi-danger-border);
+    background-color: var(--wi-danger-bg) !important;
+    color: var(--wi-danger-text) !important;
+}
+
+#config__manager tr.protected .input {
+    background-color: transparent !important;
+}
+
+#config__manager td.error {
+    background-color: var(--wi-danger-bg);
+    color: var(--wi-danger-text);
+}
+
+#config__manager td.error :is(input, textarea, select) {
+    border-color: var(--wi-danger);
+}
+
+#config__manager .selection label,
+#config__manager .other label {
+    font-size: .8125rem;
+}
+
+/* buttons below the form: "Save" is the main action */
+#config__manager form > p:last-child {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+#config__manager form > p:last-child button {
+    margin: 0;
+}
+
+.dokuwiki #config__manager button[name="submit"] {
+    border-color: var(--wi-primary);
+    background: var(--wi-primary);
+    color: var(--wi-on-primary);
+}
+
+.dokuwiki #config__manager button[name="submit"]:hover {
+    border-color: var(--wi-primary-hover);
+    background: var(--wi-primary-hover);
+}
+
+@media (max-width: 767.98px) {
+    /* description and field one below the other */
+    #config__manager fieldset {
+        padding: 0 .5rem .5rem;
+    }
+
+    #config__manager table.inline tr,
+    #config__manager table.inline td,
+    #config__manager fieldset td.value {
+        display: block;
+        width: auto;
+    }
+
+    #config__manager td.label {
+        padding-bottom: .25rem;
+    }
+
+    #config__manager table.inline td.value {
+        padding-top: 0;
+        border-top: 0;
+    }
+}
+
+/* ACL */
+#acl__tree {
+    height: 20rem;
+    padding: .5rem .75rem;
+    border: 1px solid var(--wi-border);
+    border-radius: var(--wi-radius-md);
+    background: var(--wi-surface-subtle);
+    font-size: .875rem;
+}
+
+#acl__tree li {
+    margin: .125rem 0;
+}
+
+#acl__tree a.cur {
+    padding: 0 .25rem;
+    border-radius: var(--wi-radius-xs);
+    background: var(--wi-accent-subtle);
+    color: var(--wi-accent-text);
+    font-weight: 600;
+}
+
+#acl__detail {
+    height: 20rem;
+}
+
+#acl__detail div#acl__user {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    margin-bottom: 1rem;
+    padding: .75rem;
+    border: 1px solid var(--wi-border);
+    border-radius: var(--wi-radius-md);
+    background: var(--wi-surface-subtle);
+}
+
+#acl__detail fieldset {
+    width: auto;
+}
+
+#acl__detail legend {
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+/* permission levels: radio button with a label that does not wrap */
+#acl_manager label {
+    display: inline-flex;
+    align-items: center;
+    gap: .25rem;
+    margin: .125rem 1rem .125rem 0;
+    white-space: nowrap;
+}
+
+#acl_manager label input[type="radio"] {
+    margin: 0;
+}
+
+#acl_manager label.disabled {
+    opacity: .5;
+}
+
+/* table of rules: permission levels in one line, the table scrolls horizontally on narrow screens */
+#acl_manager div.table {
+    overflow-x: auto;
+}
+
+#acl_manager table.inline td:has(> label) {
+    white-space: nowrap;
+}
+
+#acl_manager h2 {
+    margin-top: 2rem;
+}
+
+#acl_manager table tr:hover {
+    background-color: transparent;
+}
+
+#acl_manager table.inline tr:hover > td {
+    background-color: var(--wi-surface-subtle);
+}
+
+.dokuwiki #acl_manager :is(button[name="cmd[save]"], button[name="cmd[update]"]) {
+    border-color: var(--wi-primary);
+    background: var(--wi-primary);
+    color: var(--wi-on-primary);
+}
+
+.dokuwiki #acl_manager :is(button[name="cmd[save]"], button[name="cmd[update]"]):hover {
+    border-color: var(--wi-primary-hover);
+    background: var(--wi-primary-hover);
+}
+
+@media (max-width: 767.98px) {
+    /* tree and form one below the other */
+    #acl__tree,
+    #acl__detail {
+        float: none;
+        width: auto;
+        height: auto;
+    }
+
+    #acl__tree {
+        max-height: 16rem;
+        margin-bottom: 1rem;
+    }
+
+    /* "Update" at the start of the row, not at the end of a scrollable table */
+    #acl_manager table .action {
+        text-align: left;
+    }
+}
+
+/* user manager */
+#user__manager table.inline td input.edit {
+    width: 100%;
+    min-width: 9rem;
+}
+
+#user__manager tr.disabled {
+    background: var(--wi-surface-alt);
+    color: var(--wi-text-muted);
+}
+
+#user__manager button[disabled] {
+    border-color: var(--wi-border) !important;
+    color: var(--wi-text-muted) !important;
+}
+
+#user__manager table.inline td[colspan] {
+    background: var(--wi-surface-subtle);
+}
+
+#user__manager table.inline td[colspan] button {
+    margin: .125rem .5rem .125rem 0;
+}
+
+#user__manager table.inline td[colspan] .mediaright button {
+    margin: .125rem 0 .125rem .5rem;
+}
+
+#user__manager ul.notes {
+    margin: .75rem 0 0;
+    padding: 0;
+    color: var(--wi-text-muted);
+    font-size: .8125rem;
+    list-style: none;
+}
+
+#user__manager ul.notes li {
+    margin: 0 0 .25rem;
+}
+
+#user__manager ul.notes li::before {
+    margin-right: .375rem;
+    font-family: bootstrap-icons;
+    content: "\f430"; /* bi-info-circle */
+}
+
+#user__manager div.edit_user {
+    width: ~"calc(50% - 1rem)";
+    margin-right: 1rem;
+}
+
+/* import below the add and edit forms (which are side by side, float of the plugin) */
+#user__manager .import_users {
+    clear: both;
+    padding-top: 1rem;
+}
+
+.dokuwiki #user__manager :is(button[name="fn[add]"], button[name="fn[modify]"], button[name="fn[import]"]) {
+    border-color: var(--wi-primary);
+    background: var(--wi-primary);
+    color: var(--wi-on-primary);
+}
+
+.dokuwiki #user__manager :is(button[name="fn[add]"], button[name="fn[modify]"], button[name="fn[import]"]):hover {
+    border-color: var(--wi-primary-hover);
+    background: var(--wi-primary-hover);
+}
+
+@media (max-width: 991.98px) {
+    #user__manager div.edit_user {
+        float: none;
+        width: auto;
+        margin-right: 0;
+    }
+}

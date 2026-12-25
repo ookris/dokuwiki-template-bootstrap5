@@ -1,0 +1,30 @@
+/*
+ * bootstrap5 template: general template styles
+ */
+
+#dokuwiki__site .wi-layout {
+    padding-top: 1rem;
+    padding-bottom: 2rem;
+}
+
+/* Headings: Plus Jakarta Sans (Bootstrap has no variable for the heading typeface) */
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    font-family: var(--wi-font-heading);
+}
+
+/*
+ * Bootstrap Icons are <i class="bi …">: browsers give <i> an italic style, and an italic element forces the download of
+ * the italic text font (50 KB) on every page, although the icon has its own typeface without italics
+ */
+.bi {
+    font-style: normal;
+}
+
+/* Configuration manager: larger fields for custom code, monospaced font */
+#config__manager textarea[id^="config___tpl____bootstrap5____custom"] {
+    width: 100%;
+    min-height: 12em;
+    font-family: var(--wi-font-mono);
+    font-size: 0.8125rem;
+}

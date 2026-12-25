@@ -1,0 +1,1556 @@
+/*
+ * bootstrap5 template: page layout
+ *
+ * Top bar, breadcrumbs, grid with the sidebar, content card and footer.
+ * Colors and radii only through the --wi-* variables (css/variables.less).
+ * The file is processed by the LESS compiler in lib/exe/css.php: calc() expressions are quoted as ~"…".
+ */
+
+/* ------------------------------------------------------------------ */
+/* Container and grid */
+
+.wi-container {
+    --bs-gutter-x: 2rem;
+}
+
+@media (min-width: 768px) {
+    .wi-container {
+        --bs-gutter-x: 3rem;
+    }
+}
+
+@media (min-width: 1200px) {
+    .container-xl.wi-container {
+        max-width: var(--wi-container-max);
+    }
+}
+
+@media (min-width: 1400px) {
+    .container-xl.wi-container {
+        max-width: var(--wi-container-max-xxl);
+    }
+}
+
+/* height of the sticky bar (script.js sets --wi-header-h), so that anchors do not hide below it */
+html:has(.wi-header-fixed) {
+    scroll-padding-top: ~"calc(var(--wi-header-h, 4.5rem) + 1rem)";
+}
+
+.wi-skip:focus {
+    position: absolute;
+    z-index: 1100;
+    top: .5rem;
+    left: .5rem;
+    padding: .5rem 1rem;
+    background: var(--wi-surface);
+    border: 2px solid var(--wi-primary);
+    border-radius: var(--wi-radius-sm);
+}
+
+.wi-layout {
+    padding-top: 1.125rem;
+    padding-bottom: 3rem;
+}
+
+/*
+ * Grid: content, sidebar and right sidebar (rightSidebar). On phones the sidebar is below the content (or in the
+ * offcanvas menu with sidebarOnNavbar = 1). Grid areas define the column order, not the order in the HTML.
+ */
+.wi-layout-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "main" "side" "right";
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.wi-main {
+    grid-area: main;
+    min-width: 0;
+}
+
+.wi-sidebar {
+    grid-area: side;
+    min-width: 0;
+}
+
+.wi-rightsidebar {
+    grid-area: right;
+}
+
+@media (min-width: 992px) {
+    .wi-has-sidebar {
+        grid-template-columns: 17.5rem minmax(0, 1fr);
+        grid-template-areas: "side main";
+    }
+
+    .wi-has-sidebar.wi-has-rightsidebar {
+        grid-template-areas: "side main" "side right";
+    }
+
+    .wi-has-sidebar.wi-sidebar-right {
+        grid-template-columns: minmax(0, 1fr) 17.5rem;
+        grid-template-areas: "main side";
+    }
+}
+
+@media (min-width: 1200px) {
+    .wi-has-rightsidebar {
+        grid-template-columns: minmax(0, 1fr) 16rem;
+        grid-template-areas: "main right";
+    }
+
+    .wi-has-sidebar.wi-has-rightsidebar {
+        grid-template-columns: 16rem minmax(0, 1fr) 16rem;
+        grid-template-areas: "side main right";
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Top bar */
+
+.wi-header {
+    background: var(--wi-surface);
+    border-bottom: 1px solid var(--wi-border);
+}
+
+.wi-header-fixed {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+}
+
+.wi-header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 1.5rem;
+    padding-top: .75rem;
+    padding-bottom: .75rem;
+}
+
+/*
+ * 992–1199 px: menu, search and the buttons of a logged-in user (with the theme switcher and the admin menu)
+ * fit into one row thanks to smaller gaps; the search field below also has a smaller minimum width
+ */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .wi-header-inner {
+        column-gap: 1rem;
+    }
+
+    .wi-mainnav a {
+        padding-right: .5rem;
+        padding-left: .5rem;
+    }
+}
+
+.wi-brand {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    min-width: 0;
+    color: var(--wi-heading);
+    text-decoration: none;
+}
+
+.wi-brand:hover,
+.wi-brand:focus {
+    color: var(--wi-heading);
+    text-decoration: none;
+}
+
+.wi-brand-logo {
+    flex: none;
+    width: 40px;
+    height: 40px;
+}
+
+.wi-brand-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.2;
+}
+
+.wi-brand-title {
+    font-family: var(--wi-font-heading);
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -.01em;
+}
+
+/* tagline only on wide screens, where it fits next to the menu */
+.wi-brand-tagline {
+    display: none;
+    font-size: .8125rem;
+    color: var(--wi-text-muted);
+}
+
+@media (min-width: 1400px) {
+    .wi-brand-tagline {
+        display: block;
+        max-width: 17rem; /* two lines: logo, menu and search fit into one row */
+    }
+}
+
+.wi-header-actions {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin-left: auto;
+}
+
+.wi-header-search {
+    order: 3;
+    flex: 1 1 100%;
+}
+
+@media (min-width: 768px) {
+    .wi-header-search {
+        order: 0;
+        flex: 1 1 12rem; /* wrapping is calculated from 12rem, then the field grows up to 18rem */
+        max-width: 18rem;
+        margin-left: auto;
+    }
+
+    .wi-header-search + .wi-header-actions {
+        margin-left: 0;
+    }
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .wi-header-search {
+        flex-basis: 10rem; /* see .wi-header-inner above */
+    }
+}
+
+@media (min-width: 992px) {
+    .wi-mainnav {
+        margin-left: auto;
+    }
+
+    .wi-mainnav + .wi-header-search {
+        margin-left: 0;
+    }
+}
+
+/* Menu from the navbar wiki page: a DokuWiki list (ul > li.level1 > div.li > a) */
+.wi-mainnav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.wi-mainnav li,
+.wi-mainnav .li {
+    margin: 0;
+}
+
+.wi-mainnav > p,
+.wi-mainnav > ul {
+    display: inline-flex;
+    margin: 0;
+}
+
+.wi-mainnav a {
+    display: flex;
+    align-items: center;
+    height: var(--wi-header-control-h);
+    padding: 0 .75rem;
+    border-radius: var(--wi-radius-sm);
+    color: var(--wi-text);
+    font-size: .875rem;
+    font-weight: 500;
+    line-height: 1.5;
+    text-decoration: none;
+}
+
+.wi-mainnav a:hover {
+    background: var(--wi-surface-alt);
+    color: var(--wi-heading);
+}
+
+.wi-mainnav a[aria-current="page"],
+.wi-mainnav-mobile a[aria-current="page"] {
+    background: var(--wi-primary-subtle);
+    color: var(--wi-primary);
+    font-weight: 600;
+}
+
+/* Icon buttons in the bar (44 px: comfortable touch target) */
+.wi-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .375rem;
+    min-width: 44px;
+    height: 44px;
+    padding: 0 .625rem;
+    border: 1px solid var(--wi-border);
+    border-radius: var(--wi-radius);
+    background: var(--wi-surface);
+    color: var(--wi-text);
+    font-size: .875rem;
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.wi-icon-btn:hover,
+.wi-icon-btn[aria-expanded="true"] {
+    background: var(--wi-surface-alt);
+    color: var(--wi-heading);
+    text-decoration: none;
+}
+
+.wi-icon-btn .bi {
+    font-size: 1.125rem;
+}
+
+/* Buttons in the top bar are as high as the menu items (--wi-header-control-h) */
+.wi-header .wi-icon-btn {
+    min-width: var(--wi-header-control-h);
+    height: var(--wi-header-control-h);
+}
+
+.wi-icon-btn:focus-visible,
+.wi-mainnav a:focus-visible,
+.wi-brand:focus-visible {
+    outline: 2px solid var(--wi-primary);
+    outline-offset: 2px;
+}
+
+.wi-icon-btn[aria-pressed="true"] {
+    background: var(--wi-primary-subtle);
+    border-color: var(--wi-primary-subtle);
+    color: var(--wi-primary);
+}
+
+/* Without JS the phone menu cannot be opened: the button disappears and the sidebar is part of the page (below) */
+.no-js .wi-menu-toggle,
+.no-js [data-wi-toggle],
+.no-js .wi-theme-dropdown,
+.no-js .wi-theme-section {
+    display: none !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* Search */
+
+.wi-search {
+    margin: 0;
+}
+
+.wi-search-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: var(--wi-header-control-h);
+    border: 1px solid var(--wi-border);
+    border-radius: var(--wi-radius);
+    background: var(--wi-surface-alt);
+}
+
+.wi-search-group:focus-within {
+    border-color: var(--wi-primary);
+    box-shadow: 0 0 0 .2rem var(--wi-primary-subtle);
+}
+
+.wi-search .wi-search-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+    padding: 0 .25rem 0 .875rem;
+    border: 0;
+    background: transparent;
+    color: var(--wi-heading);
+    font-size: .875rem;
+    box-shadow: none;
+}
+
+.wi-search .wi-search-input:focus {
+    outline: 0;
+    box-shadow: none;
+}
+
+.wi-search .wi-search-input::placeholder {
+    color: var(--wi-text-muted);
+    opacity: 1;
+}
+
+.wi-search .wi-search-btn {
+    flex: none;
+    width: var(--wi-header-control-h);
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--wi-text-muted);
+}
+
+.wi-search .wi-search-btn:hover,
+.wi-search .wi-search-btn:focus-visible {
+    color: var(--wi-primary);
+}
+
+/* Search suggestions (lib/scripts/qsearch.js shows and hides #qsearch__out) */
+.wi-search #qsearch__out {
+    display: none;
+    position: absolute;
+    z-index: 1050;
+    top: ~"calc(100% + .375rem)";
+    left: 0;
+    right: 0;
+    max-height: 60vh;
+    overflow-y: auto;
+    padding: .5rem;
+    border: 1px solid var(--wi-border);
+    border-radius: var(--wi-radius);
+    background: var(--wi-surface);
+    box-shadow: 0 10px 30px ~"rgba(var(--wi-shadow-rgb), .12)";
+    font-size: .875rem;
+}
+
+.wi-search #qsearch__out strong {
+    display: block;
+    padding: .25rem .5rem;
+    color: var(--wi-text-muted);
+    font-size: .75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+}
+
+.wi-search #qsearch__out ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.wi-search #qsearch__out a {
+    display: block;
+    padding: .375rem .5rem;
+    border-radius: var(--wi-radius-sm);
+    text-decoration: none;
+}
+
+.wi-search #qsearch__out a:hover,
+.wi-search #qsearch__out a:focus {
+    background: var(--wi-primary-subtle);
+}
+
+/* ------------------------------------------------------------------ */
+/* Phone menu (offcanvas) */
+
+.wi-offcanvas,
+.wi-sidebar.offcanvas-lg {
+    --bs-offcanvas-width: 20rem;
+    --bs-offcanvas-bg: var(--wi-bg);
+}
+
+.offcanvas-title {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+
+.wi-mainnav-mobile {
+    margin-bottom: 1rem;
+    padding: .5rem;
+    border: 1px solid var(--wi-border);
+    border-radius: var(--wi-radius-lg);
+    background: var(--wi-surface);
+}
+
+.wi-mainnav-mobile ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.wi-mainnav-mobile li,
+.wi-mainnav-mobile .li {
+    margin: 0;
+}
+
+.wi-mainnav-mobile a {
+    display: block;
+    padding: .625rem .75rem;
+    border-radius: var(--wi-radius-sm);
+    color: var(--wi-text);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.wi-mainnav-mobile a:hover {
+    background: var(--wi-surface-alt);
+}
+
+@media (min-width: 992px) {
+    .wi-sidebar.offcanvas-lg .offcanvas-body {
+        display: block;
+    }
+}
+
+/* Without JS an offcanvas sidebar stays a regular block in the page */
+@media (max-width: 991.98px) {
+    .no-js .wi-sidebar.offcanvas-lg {
+        position: static;
+        visibility: visible;
+        transform: none;
+        width: auto;
+        border: 0;
+        background: transparent;
+    }
+
+    .no-js .wi-sidebar.offcanvas-lg .offcanvas-header {
+        display: none;
+    }
+
+    .no-js .wi-sidebar.offcanvas-lg .offcanvas-body {
+        padding: 0;
+        overflow: visible;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* "You are here" breadcrumbs */
+/* Text in --wi-text-soft: --wi-text-muted has 5.4:1 on the page background, this one 7.0:1 */
+
+.wi-breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .25rem .5rem;
+    margin-bottom: 1rem;
+    font-size: .8125rem;
+    color: var(--wi-text-soft);
+}
+
+.wi-breadcrumbs-label {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+}
+
+.wi-breadcrumbs-label .bi {
+    font-size: .875rem;
+}
+
+.wi-breadcrumbs .breadcrumb {
+    --bs-breadcrumb-margin-bottom: 0;
+    --bs-breadcrumb-divider-color: var(--wi-border-strong);
+    --bs-breadcrumb-item-active-color: var(--wi-heading);
+    --bs-breadcrumb-item-padding-x: .5rem;
+    --bs-breadcrumb-divider: "/";
+    min-width: 0;
+}
+
+.wi-breadcrumbs-label + .breadcrumb > .breadcrumb-item:first-child::before {
+    /* separator between "You are here" and the first item */
+    float: left;
+    padding-right: var(--bs-breadcrumb-item-padding-x);
+    color: var(--bs-breadcrumb-divider-color);
+    content: var(--bs-breadcrumb-divider);
+}
+
+.wi-breadcrumbs .breadcrumb-item a {
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.wi-breadcrumbs .breadcrumb-item a:hover {
+    text-decoration: underline;
+}
+
+.wi-breadcrumbs .breadcrumb-item.active {
+    font-weight: 500;
+}
+
+.wi-trace {
+    margin: -.5rem 0 1rem;
+    font-size: .8125rem;
+    color: var(--wi-text-soft);
+}
+
+/* ------------------------------------------------------------------ */
+/* Sidebar: cards with menus */
+/*
+ * The sidebar page can use panels of the bs5wrapper plugin (.card.wi-card, .card-header, ul.nav-pills).
+ * Selectors with .wi-card take precedence over the look of panels in the content (css/content.css).
+ */
+
+.wi-sidebar-body {
+    font-size: .875rem;
+}
+
+.wi-sidebar-body > :last-child {
+    margin-bottom: 0;
+}
+
+.wi-sidebar .wi-card {
+    margin: 0 0 1rem;
+    padding: 1rem;
+    border: 1px solid var(--wi-border);
+    border-radius: var(--wi-radius-lg);
+    background: var(--wi-surface);
+    box-shadow: none;
+}
+
+.wi-sidebar .wi-card > .card-header {
+    padding: 0 .625rem;
+    border: 0;
+    background: none;
+}
+
+.wi-sidebar .wi-card > .card-header,
+.wi-sidebar .wi-card .card-title {
+    margin: 0;
+    color: var(--wi-text-muted); /* 4.76:1 on a white card */
+    font-family: var(--wi-font-heading);
+    font-size: .75rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.wi-sidebar .wi-card > .card-header {
+    margin-bottom: .625rem;
+}
+
+.wi-sidebar .wi-card .card-title .bi {
+    margin-right: .375rem;
+}
+
+.wi-sidebar .wi-card > .card-body {
+    padding: 0;
+}
+
+/* subtitles in a card (e.g. **Older releases**) */
+.wi-sidebar .wi-card > .card-body > p {
+    margin: .875rem .625rem .375rem;
+    color: var(--wi-text-muted);
+    font-size: .75rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.wi-sidebar .nav-pills {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.wi-sidebar .nav-pills li {
+    margin: 0;
+}
+
+.wi-sidebar .nav-pills .nav-link {
+    display: block;
+    padding: .5rem .625rem;
+    border-radius: var(--wi-radius-sm);
+    color: var(--wi-text);
+    line-height: 1.35;
+    text-decoration: none;
+}
+
+.wi-sidebar .nav-pills .nav-link:hover {
+    background: var(--wi-surface-alt);
+    color: var(--wi-heading);
+}
+
+.wi-sidebar .nav-pills .nav-link:focus-visible {
+    outline: 2px solid var(--wi-primary);
+    outline-offset: 1px;
+}
+
+/* current page: Template::includePage() adds aria-current="page" */
+.wi-sidebar .nav-pills .nav-link[aria-current="page"],
+.wi-sidebar .nav-pills .nav-link.active {
+    background: var(--wi-primary);
+    color: var(--wi-on-primary);
+    font-weight: 600;
+}
+
+/* external links: small icon after the text */
+.wi-sidebar a.urlextern::after {
+    margin-left: .375rem;
+    font-family: bootstrap-icons;
+    font-size: .6875rem;
+    content: "\f1c5"; /* bi-box-arrow-up-right */
+    vertical-align: .05em;
+    opacity: .6;
+}
+
+/* <label> badges in a list: color by type from css/content.css (.wi-pill-*) */
+.wi-sidebar .wi-pill {
+    margin: .375rem .625rem 0;
+    padding: .125rem .5rem;
+    font-size: .6875rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Content card */
+
+.wi-page {
+    padding: 1.25rem 1rem 1.5rem;
+    border: 1px solid var(--wi-border);
+    border-radius: var(--wi-radius-xl);
+    background: var(--wi-surface);
+}
+
+@media (min-width: 576px) {
+    .wi-page {
+        padding: 1.75rem 1.75rem 2rem;
+    }
+}
+
+@media (min-width: 1200px) {
+    .wi-page {
+        padding: 2.25rem 2.5rem 2.5rem;
+    }
+}
+
+/* the end of the card encloses the floating table of contents */
+.wi-page::after {
+    display: block;
+    clear: both;
+    content: "";
+}
+
+/*
+ * long strings without spaces (checksums, URLs) do not stretch the card on phones: broken only when they
+ * do not fit. Links use anywhere because it works in table cells too.
+ */
+.wi-page .page {
+    overflow-wrap: break-word;
+}
+
+.wi-page .page a {
+    overflow-wrap: anywhere;
+}
+
+.wi-page-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem .75rem;
+    margin-bottom: 1rem;
+}
+
+.wi-page-actions {
+    display: flex;
+    gap: .375rem;
+    margin-left: auto;
+}
+
+.wi-page-id {
+    display: inline-block;
+    padding: .125rem .5rem;
+    border-radius: var(--wi-radius-xs);
+    background: var(--wi-surface-alt);
+    color: var(--wi-text-neu); /* 6.2:1 on --wi-surface-alt (--wi-text-muted would have 4.7:1) */
+    /* text font with tabular figures instead of the code font: a page without code does not download the code font */
+    font-family: var(--wi-font-body);
+    font-size: .75rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .01em;
+    overflow-wrap: anywhere;
+}
+
+.wi-page-info {
+    clear: both;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--wi-border);
+    color: var(--wi-text-muted);
+    font-size: .8125rem;
+}
+
+.wi-page-info .list-inline-item:not(:last-child) {
+    margin-right: 1rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Table of contents (Template::toc(), script.js) */
+
+.wi-toc {
+    position: relative;
+    z-index: 2;
+    float: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin: 0 0 1rem 1rem;
+}
+
+/*
+ * On phones the button has its own row above the content: next to it a long title
+ * would have about 180 px and would break in the middle of a word.
+ */
+@media (max-width: 575.98px) {
+    .wi-toc {
+        float: none;
+        margin-left: 0;
+    }
+}
+
+@media (min-width: 768px) {
+    .wi-toc {
+        margin-left: 1.5rem;
+    }
+
+    /*
+     * tocAffix: the button follows scrolling below the sticky bar and the list is an overlay below it.
+     * If the list was part of the layout, opening and closing it would change the text wrapping at the top of the card
+     * (the original position of the sticky element) and move the content visible in the window.
+     */
+    .wi-toc-affix {
+        position: sticky;
+        top: ~"calc(var(--wi-header-h, 0px) + 1rem)";
+    }
+
+    .wi-toc-affix #wi-toc-body {
+        position: absolute;
+        top: 100%;
+        right: 0;
+    }
+}
+
+.wi-toc-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    height: 44px;
+    padding: 0 .875rem;
+    border: 1px solid var(--wi-border);
+    border-radius: var(--wi-radius);
+    background: var(--wi-surface);
+    color: var(--wi-text);
+    font-size: .84375rem;
+    font-weight: 500;
+}
+
+.wi-toc-toggle:hover {
+    background: var(--wi-surface-alt);
+    color: var(--wi-heading);
+}
+
+.wi-toc-toggle:focus-visible {
+    outline: 2px solid var(--wi-primary);
+    outline-offset: 2px;
+}
+
+.wi-toc-toggle .bi {
+    font-size: 1rem;
+}
+
+.wi-toc-chevron {
+    transition: transform .2s ease;
+}
+
+.wi-toc-toggle[aria-expanded="true"] .wi-toc-chevron {
+    transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wi-toc-chevron {
+        transition: none;
+    }
+}
+
+/*
+ * List: on phones always an overlay below the button (in the layout it would squeeze the card toolbar into a narrow
+ * column), from 768 px part of the layout (text flows around it), and with tocAffix an overlay again (above).
+ */
+#wi-toc-body {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 18rem;
+    max-width: ~"calc(100vw - 4rem)";
+}
+
+@media (min-width: 768px) {
+    #wi-toc-body {
+        position: static;
+    }
+}
+
+.wi-toc-body {
+    max-height: ~"calc(100vh - var(--wi-header-h, 0px) - 6rem)";
+    margin-top: .5rem;
+    padding: .625rem;
+    overflow-y: auto;
+    border: 1px solid var(--wi-border);
+    border-radius: var(--wi-radius-md);
+    background: var(--wi-surface);
+    box-shadow: 0 10px 30px ~"rgba(var(--wi-shadow-rgb), .08)";
+    font-size: .84375rem;
+    line-height: 1.4;
+}
+
+.wi-toc ul.toc,
+.wi-toc-menu ul.toc {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.wi-toc ul.toc ul,
+.wi-toc-menu ul.toc ul {
+    margin: 0;
+    padding: 0 0 0 .875rem;
+    list-style: none;
+}
+
+.wi-toc li,
+.wi-toc .li,
+.wi-toc-menu li,
+.wi-toc-menu .li {
+    margin: 0;
+}
+
+.wi-toc .li,
+.wi-toc-menu .li {
+    display: flex;
+    align-items: flex-start;
+}
+
+.wi-toc a,
+.wi-toc-menu a {
+    display: block;
+    flex: 1 1 auto;
+    padding: .3125rem .5rem;
+    border-radius: var(--wi-radius-xs);
+    color: var(--wi-text);
+    text-decoration: none;
+}
+
+.wi-toc a:hover,
+.wi-toc a:focus-visible,
+.wi-toc-menu a:hover,
+.wi-toc-menu a:focus-visible {
+    background: var(--wi-primary-subtle);
+    color: var(--wi-primary-hover);
+}
+
+/* tocCollapseSubSections: script.js adds buttons to items with subsections */
+.wi-toc-subtoggle {
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--wi-radius-xs);
+    background: none;
+    color: var(--wi-text-muted);
+    line-height: 1;
+}
+
+.wi-toc-subtoggle:hover {
+    background: var(--wi-surface-alt);
+    color: var(--wi-heading);
+}
+
+.wi-toc-subtoggle .bi {
+    display: inline-block;
+    font-size: .75rem;
+    transition: transform .15s ease;
+}
+
+.wi-toc-subtoggle[aria-expanded="true"] .bi {
+    transform: rotate(90deg);
+}
+
+.wi-toc-sub-closed > ul {
+    display: none;
+}
+
+/* items without subsections are aligned with those that have a button */
+.wi-toc-has-subtoggles .li > a:first-child {
+    margin-left: 1.75rem;
+}
+
+/*
+ * Current section (script.js, initTocSpy): hover background and a bar on the left. No bold text, because a change of the
+ * text width would move the wrapping of items while scrolling. The parent of collapsed subsections (wi-toc-trail)
+ * gets only the bar and the color.
+ */
+.wi-toc a.wi-toc-current,
+.wi-toc-menu a.wi-toc-current {
+    background: var(--wi-primary-subtle);
+    box-shadow: inset 2px 0 0 var(--wi-primary);
+    color: var(--wi-primary-hover);
+}
+
+.wi-toc-sub-closed.wi-toc-trail > .li > a {
+    box-shadow: inset 2px 0 0 var(--wi-primary);
+    color: var(--wi-primary-hover);
+}
+
+/* without JS the table of contents is expanded in the page layout (not sticky) and the button is only its label */
+.no-js .wi-toc-affix {
+    position: relative;
+}
+
+/* without JS the table of contents is expanded in the page layout and the button is only its label */
+.no-js #wi-toc-body,
+.no-js .wi-toc-affix #wi-toc-body {
+    display: block;
+    position: static;
+}
+
+.no-js .wi-toc-chevron {
+    display: none;
+}
+
+@media (max-width: 767.98px) {
+    .no-js .wi-toc {
+        float: none;
+        align-items: stretch;
+        margin: 0 0 1rem;
+    }
+
+    .no-js #wi-toc-body {
+        width: auto;
+        max-width: none;
+    }
+}
+
+/* table of contents in the top bar (tocLayout = navbar) */
+.wi-toc-menu {
+    width: 20rem;
+    max-height: 70vh;
+    overflow-y: auto;
+    font-size: .875rem;
+}
+
+/* Dropdown menus in the bar and in the card (tools, user, table of contents) */
+.wi-dropdown {
+    --bs-dropdown-border-color: var(--wi-border);
+    --bs-dropdown-border-radius: var(--wi-radius-md);
+    --bs-dropdown-link-color: var(--wi-text);
+    --bs-dropdown-link-hover-bg: var(--wi-surface-alt);
+    --bs-dropdown-link-hover-color: var(--wi-heading);
+    --bs-dropdown-link-active-bg: var(--wi-primary-subtle);
+    --bs-dropdown-link-active-color: var(--wi-primary-hover);
+    --bs-dropdown-header-color: var(--wi-text-muted);
+    --bs-dropdown-font-size: .875rem;
+    padding: .5rem;
+    box-shadow: 0 10px 30px ~"rgba(var(--wi-shadow-rgb), .12)";
+}
+
+/* ------------------------------------------------------------------ */
+/* Tools, user and admin menus in the bar (Tools.php) */
+
+/* Button label from navbarLabels: visible from 1200 px, on narrower screens only for screen readers */
+.wi-btn-label,
+.wi-btn-edit-label {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+@media (min-width: 1200px) {
+    .wi-btn-label {
+        position: static !important;
+        width: auto !important;
+        height: auto !important;
+        margin: 0 !important;
+        overflow: visible !important;
+        clip: auto !important;
+    }
+}
+
+/* Edit button in the content card: label from 576 px */
+@media (min-width: 576px) {
+    .wi-btn-edit-label {
+        position: static !important;
+        width: auto !important;
+        height: auto !important;
+        margin: 0 !important;
+        overflow: visible !important;
+        clip: auto !important;
+    }
+}
+
+.wi-btn-edit {
+    border-color: var(--wi-primary-subtle);
+    background: var(--wi-primary-subtle);
+    color: var(--wi-primary);
+    font-weight: 600;
+}
+
+.wi-btn-edit:hover,
+.wi-btn-edit:focus-visible {
+    border-color: var(--wi-primary);
+    background: var(--wi-primary);
+    color: var(--wi-on-primary);
+}
+
+.wi-header-dropdown .dropdown-menu {
+    min-width: 15rem;
+    max-height: calc(100vh - var(--wi-header-h, 70px) - 1rem);
+    overflow-y: auto;
+}
+
+.wi-header-dropdown .wi-admin-menu {
+    min-width: 19rem;
+}
+
+.wi-header-dropdown .wi-user-menu {
+    min-width: 19rem;
+}
+
+/* Theme switcher: mark next to the current choice */
+.wi-header-dropdown .wi-theme-menu {
+    min-width: 12rem;
+}
+
+.wi-theme-list .wi-theme-check {
+    margin-inline-start: auto; /* at the end edge, also in right-to-left languages */
+    visibility: hidden;
+}
+
+.wi-theme-list .dropdown-item.active .wi-theme-check {
+    visibility: visible;
+}
+
+/*
+ * Phone with a logged-in user: the logo and four buttons do not fit into one row. Menu button without text,
+ * admin menu only from 576 px (Administration is in the user menu).
+ */
+@media (max-width: 575.98px) {
+    .wi-header-actions:has(.wi-user-btn) .wi-menu-toggle-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+    }
+
+    .wi-header-actions .wi-admin-dropdown {
+        display: none;
+    }
+}
+
+.wi-dropdown .dropdown-header {
+    margin: 0;
+    padding: .375rem .75rem .25rem;
+    font-size: .6875rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.wi-dropdown-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.wi-dropdown-list li {
+    margin: 0;
+}
+
+.wi-dropdown .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: .625rem;
+    padding: .4375rem .75rem;
+    border-radius: var(--wi-radius-sm);
+    white-space: normal;
+}
+
+.wi-dropdown .dropdown-item.active {
+    font-weight: 600;
+}
+
+/* keyboard focus: the --wi-surface-alt background alone has too little contrast on white */
+.wi-dropdown .dropdown-item:focus-visible {
+    outline: 2px solid var(--wi-primary);
+    outline-offset: -2px;
+}
+
+.wi-dropdown .dropdown-item .bi,
+.wi-menu-svg {
+    flex: 0 0 1rem;
+    width: 1rem;
+    color: var(--wi-text-muted);
+    text-align: center;
+}
+
+.wi-dropdown .dropdown-item:hover .bi,
+.wi-dropdown .dropdown-item.active .bi,
+.wi-dropdown .dropdown-item:hover .wi-menu-svg,
+.wi-dropdown .dropdown-item.active .wi-menu-svg {
+    color: inherit;
+}
+
+.wi-menu-svg svg {
+    display: block;
+    width: 1rem;
+    height: 1rem;
+    fill: currentColor;
+}
+
+.wi-dropdown-label {
+    flex: 1 1 auto;
+}
+
+.wi-count-badge {
+    padding: .0625rem .5rem;
+    border-radius: var(--wi-radius-pill);
+    background: var(--wi-accent-subtle);
+    color: var(--wi-accent-text);
+    font-size: .75rem;
+    font-weight: 600;
+}
+
+/* Section edit buttons (core: div.secedit > form.btn_secedit > button) */
+.wi-page .secedit {
+    float: right;
+    margin: 0 0 .5rem .75rem;
+}
+
+.wi-page .secedit button {
+    padding: .25rem .625rem;
+    border: 1px solid var(--wi-border);
+    border-radius: var(--wi-radius-sm);
+    background: var(--wi-surface);
+    color: var(--wi-text-muted);
+    font-size: .8125rem;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.wi-page .secedit button:hover,
+.wi-page .secedit button:focus-visible {
+    border-color: var(--wi-primary);
+    background: var(--wi-primary-subtle);
+    color: var(--wi-primary);
+}
+
+.wi-page .secedit button:focus-visible {
+    outline: 2px solid var(--wi-primary);
+    outline-offset: 2px;
+}
+
+/* section highlighted when hovering its edit button (core script) */
+.wi-page .section_highlight {
+    border-radius: var(--wi-radius-sm);
+    background: var(--wi-primary-subtle);
+    box-shadow: 0 0 0 .5rem var(--wi-primary-subtle);
+}
+
+/* User menu: button with the avatar and the account card */
+.wi-user-btn {
+    padding: 0 .375rem;
+}
+
+.wi-avatar,
+.wi-avatar-lg {
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: var(--wi-surface-alt);
+    object-fit: cover;
+}
+
+.wi-user-card {
+    display: flex;
+    align-items: flex-start;
+    gap: .75rem;
+    padding: .5rem .75rem;
+    max-width: 20rem;
+}
+
+.wi-user-card-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    line-height: 1.35;
+}
+
+.wi-user-name {
+    color: var(--wi-heading);
+    overflow-wrap: anywhere;
+}
+
+.wi-user-login,
+.wi-user-mail {
+    color: var(--wi-text-muted);
+    font-size: .8125rem;
+    overflow-wrap: anywhere;
+}
+
+.wi-role-badge {
+    margin-top: .375rem;
+    padding: .0625rem .5rem;
+    border-radius: var(--wi-radius-pill);
+    background: var(--wi-primary-subtle);
+    color: var(--wi-primary-hover);
+    font-size: .75rem;
+    font-weight: 600;
+}
+
+.wi-role-badge[title] {
+    cursor: help;
+}
+
+/* Without JS the dropdowns in the bar open on hover or when reached with the Tab key */
+.no-js .wi-header .dropdown:hover > .dropdown-menu,
+.no-js .wi-header .dropdown:focus-within > .dropdown-menu {
+    display: block;
+    top: 100%;
+    right: 0;
+    left: auto;
+    margin-top: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Dark footer (tpl/footer.php) */
+
+/* footer at the bottom of the window also on short pages */
+#dokuwiki__site {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+#dokuwiki__site > .wi-layout {
+    flex: 1 0 auto;
+    width: 100%;
+}
+
+/* image of the housekeeping task (tpl_indexerWebBug) behind the footer: invisible, but still loaded (no display: none) */
+body > div.no {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.wi-footer {
+    background: var(--wi-footer-bg);
+    color: var(--wi-footer-text);
+    font-size: .8125rem;
+    line-height: 1.6;
+}
+
+.wi-footer-inner {
+    padding-top: 1.75rem;
+    padding-bottom: 1.75rem;
+}
+
+.wi-footer-main {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+}
+
+.wi-footer-about {
+    display: flex;
+    flex-direction: column;
+    gap: .375rem;
+    max-width: 40rem;
+}
+
+.wi-footer-brand {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+.wi-footer-brand > div {
+    display: flex;
+    flex-direction: column;
+}
+
+.wi-footer-title {
+    color: #fff;
+    font-family: var(--wi-font-heading);
+    font-size: .9375rem;
+    font-weight: 700;
+}
+
+.wi-footer-license {
+    margin: 0;
+}
+
+.wi-footer a {
+    color: var(--wi-footer-link);
+    text-decoration: underline;
+    text-decoration-color: rgba(221, 229, 239, .4);
+    text-underline-offset: .15em;
+}
+
+.wi-footer a:hover {
+    color: #fff;
+    text-decoration-color: currentColor;
+}
+
+.wi-footer a:focus-visible {
+    outline: 2px solid var(--wi-footer-link);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+/* the license link of the core has the class urlextern: no icon in the dark footer */
+.wi-footer a.urlextern::after {
+    content: none;
+}
+
+.wi-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: .5rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.wi-footer-links li {
+    margin: 0;
+}
+
+.wi-footer-links a {
+    text-decoration: none;
+}
+
+.wi-footer-links a:hover {
+    text-decoration: underline;
+}
+
+/* conf/footer.html and customFooterCode */
+.wi-footer-extra {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, .1);
+}
+
+/* Links from consecutive lines of customFooterCode in one row (Template::joinFooterLinks()) */
+.wi-footer-row {
+    display: block;
+    margin-bottom: .5rem;
+}
+
+.wi-footer-sep {
+    margin: 0 .25rem;
+    opacity: .6;
+}
+
+.wi-footer-extra > :last-child {
+    margin-bottom: 0;
+}
+
+/* "Back to top" button (Template::backToTop(), script.js) */
+.wi-to-top {
+    position: fixed;
+    right: ~"calc(1rem + env(safe-area-inset-right, 0px))";
+    bottom: ~"calc(1rem + env(safe-area-inset-bottom, 0px))";
+    z-index: 999; /* below dropdowns (1000), the top bar (1030) and windows */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--wi-border-strong);
+    border-radius: var(--wi-radius-pill);
+    background: var(--wi-surface);
+    box-shadow: 0 6px 20px ~"rgba(var(--wi-shadow-rgb), .14)";
+    color: var(--wi-primary);
+    font-size: 1.125rem;
+    text-decoration: none;
+    /* hidden: visibility also removes it from the Tab order */
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(.5rem);
+    transition: opacity .2s ease, transform .2s ease, visibility 0s linear .2s;
+}
+
+.wi-to-top.wi-to-top-show {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity .2s ease, transform .2s ease;
+}
+
+.wi-to-top:hover {
+    background: var(--wi-primary-subtle);
+    color: var(--wi-primary-hover);
+}
+
+.wi-to-top:focus-visible {
+    outline: 2px solid var(--wi-primary);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wi-to-top,
+    .wi-to-top.wi-to-top-show {
+        transition: none;
+    }
+}
+
+.no-js .wi-to-top {
+    display: none;
+}
+
+/*
+ * Phones: space below the footer content, so that the button covers nothing at the end of the page: the height of the
+ * button, the gaps come from .wi-footer-inner. Only on pages with the button.
+ */
+@media (max-width: 767.98px) {
+    .wi-footer:has(~ .wi-to-top) {
+        padding-bottom: ~"calc(44px + env(safe-area-inset-bottom, 0px))";
+    }
+}
+
+/* Page that does not exist (Template::missingPage()) */
+.wi-missing {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--wi-border);
+}
+
+.wi-missing h2 {
+    margin-bottom: .75rem;
+    font-size: 1.125rem;
+}
+
+.wi-missing-list {
+    margin-bottom: 1rem;
+}
+
+.wi-missing-id {
+    color: var(--wi-text-muted);
+    font-size: .8125rem;
+}
+
+.wi-missing-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin: 0;
+}
